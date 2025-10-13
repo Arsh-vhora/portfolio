@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+:root {
+	--font-primary: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+html, body, #root {
+	height: 100%;
+}
+
+body {
+	font-family: var(--font-primary);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.st0{
+	fill:none;
+	stroke:red;
+	stroke-width:10;
+	stroke-linecap:round;
+	stroke-linejoin:round;
+	stroke-miterlimit:10;
+}
