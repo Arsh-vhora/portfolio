@@ -19,7 +19,6 @@ export default function Landing() {
     </div>
     
    <Hero/>
-   <TrustedBy/>
    <Project/>
   
     
