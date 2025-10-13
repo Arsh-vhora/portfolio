@@ -8,9 +8,11 @@ export default function MainLayout() {
 
     <div >
       <Navbar/>
-      <main className='mt-20 '>
+      
+      <main className=' '>
         <Outlet/>  
       </main>
+    
       <Footer/>
     </div>
   )
