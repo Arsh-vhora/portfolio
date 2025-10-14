@@ -45,7 +45,7 @@ export default function Hero() {
   return (
     <div className='flex flex-col h-screen'>
 
-      <section className=" flex flex-col mt-32 items-center justify-center text-center px-42 bg-transparent">
+      <section className=" flex flex-col mt-64 items-center justify-center text-center px-42 bg-transparent">
       {/* Heading */}
       <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6">
         Building next Generation Projects with AI powering <span className="text-green-600">Insansa Tech</span>
@@ -73,7 +73,7 @@ export default function Hero() {
     </section>
     <div className='mt-auto'>
 
-         <TrustedBy/>
+         {/* <TrustedBy/> */}
     </div>
             
     </div>

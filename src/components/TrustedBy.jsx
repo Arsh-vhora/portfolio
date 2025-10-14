@@ -1,7 +1,7 @@
 import Marquee from "react-fast-marquee"
 export default function TrustedBy() {
   return (
-    <div className='h-40 p-2 '>
+    <div className='h-30 p-2 '>
         {/* <p className='text-md font-semibold font-sans text-start ml-2 md:ml-52 uppercase text-gray-600'>Trusted By</p> */}
         <div className='h-12 flex justify-center items-center mt-12'>
           <Marquee>

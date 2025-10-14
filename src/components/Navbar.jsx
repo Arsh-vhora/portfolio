@@ -1,12 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 function Navbar() {
   const navItems = ['Project', 'Services', 'Team', 'Contact']
-  const [showTop, setShowTop] = useState(false);
-
+  const [showTop, setShowTop] = useState(true);
+``
   const navRef = useRef(null)
   const linksRef = useRef([])
+
   linksRef.current = []
 
   const addToLinks = (el) => {
@@ -15,28 +19,58 @@ function Navbar() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Intro Animation
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
       tl.from('.logo', {
-        x: -50,
+        x: -40,
         opacity: 0,
         duration: 0.8,
       })
 
-      tl.from(linksRef.current, {
-        y: -5,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.6,
-      }, "-=0.4")
+      tl.from(
+        linksRef.current,
+        {
+          y: -10,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.6,
+        },
+        '-=0.4'
+      )
 
+      // Hover animations
       linksRef.current.forEach((link) => {
+        const underline = document.createElement('span')
+        underline.className =
+          'absolute bottom-0 left-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 ease-out'
+        link.appendChild(underline)
+        link.style.position = 'relative'
+        link.style.overflow = 'hidden'
+
         link.addEventListener('mouseenter', () => {
           gsap.to(link, { y: -2, duration: 0.2, ease: 'power2.out' })
+          gsap.to(underline, { width: '100%', duration: 0.3, ease: 'power2.out' })
         })
+
         link.addEventListener('mouseleave', () => {
           gsap.to(link, { y: 0, duration: 0.2, ease: 'power2.out' })
+          gsap.to(underline, { width: '0%', duration: 0.3, ease: 'power2.in' })
         })
+      })
+
+      // Navbar scroll background animation
+      gsap.to('.navbar', {
+        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        boxShadow: '0 2px 15px rgba(0,0,0,0.1)',
+        backdropFilter: 'blur(10px)',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top -10',
+          end: '+=1',
+          toggleActions: 'play none none reverse',
+        },
+        duration: 0.3,
       })
     }, navRef)
 
@@ -88,7 +122,7 @@ function Navbar() {
   ref={navRef}
   className={`fixed top-8 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
     backdrop-blur-md bg-black/40 border-b border-gray-100 flex items-center justify-center 
-    ${showTop ? 'w-1/2 md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-full'}
+    ${showTop ? 'w-full md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-full'}
   `}
 >
   <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
