@@ -1,362 +1,194 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { gsap } from 'gsap';
-import Ronak from "../assets/Ronak.jpg"
+import { ChevronLeft, ChevronRight, Award, Linkedin } from 'lucide-react';
+import Ronak from "../assets/Ronak.jpg";
 
 const teamMembers = [
   {
     id: 1,
     name: "Ronak Patel",
     role: "Full Stack Developer",
-    expertise: "MERN Stack Developer",
-    description: "Expert in building full-stack web applications using MongoDB, Express.js, React, and Node.js.",
-    image: Ronak
+    specialty: "Backend Developer",
+    gradient: "from-orange-400 via-pink-400 to-blue-600",
+    image: Ronak,
+    linkedin: "https://www.linkedin.com/in/patel-ronak27/"
   },
+ 
   {
     id: 2,
-    name: "John Doe",
-    role: "UI/UX Designer",
-    expertise: "Design Expert",
-    description: "Specialized in creating intuitive and engaging user interfaces with modern design principles.",
-    image: Ronak
+    name: "Ash Ghaemi",
+    role: "Growth Marketing Lead",
+    specialty: "ex-Investor",
+    gradient: "from-pink-500 via-orange-400 to-blue-600",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ash",
+    linkedin: "https://www.linkedin.com/in/ash-ghaemi/"
   },
   {
     id: 3,
-    name: "Jane Smith",
-    role: "Backend Developer",
-    expertise: "Backend Specialist",
-    description: "Focused on building robust and scalable server-side applications with modern technologies.",
-    image: Ronak
+    name: "Jacob Van",
+    role: "Growth Marketing",
+    specialty: "Creator (Youtuber)",
+    gradient: "from-blue-400 via-cyan-400 to-blue-600",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Jacob",
+    linkedin: "https://www.linkedin.com/in/jacob-van/"
   },
   {
     id: 4,
-    name: "Mike Johnson",
-    role: "Mobile Developer",
-    expertise: "Mobile App Expert",
-    description: "Experienced in developing cross-platform mobile applications with latest frameworks.",
-    image: Ronak
+    name: "Baljit Singh",
+    role: "SDE",
+    specialty: "Backend Developer",
+    gradient: "from-purple-500 via-pink-500 to-blue-500",
+    image: "https://thebaljitsingh.netlify.app/assets/baljit-CWxbJFD8.jpg",
+    linkedin: "https://www.linkedin.com/in/stas-khorunzhyi/"
   },
   {
     id: 5,
-    name: "Sarah Wilson",
-    role: "DevOps Engineer",
-    expertise: "Cloud Infrastructure",
-    description: "Specializes in cloud infrastructure, CI/CD pipelines, and automated deployment processes.",
-    image: Ronak
+    name: "Maebeam",
+    role: "Software Engineer",
+    specialty: "Early Team (Contributor)",
+    gradient: "from-gray-400 via-purple-400 to-blue-600",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Mae",
+    linkedin: "#"
   },
   {
     id: 6,
-    name: "Alex Chen",
-    role: "AI/ML Engineer",
-    expertise: "Machine Learning",
-    description: "Expert in developing and deploying machine learning models and AI solutions.",
-    image: Ronak
-  }
+    name: "Sarah Chen",
+    role: "Product Designer",
+    specialty: "UX/UI Expert",
+    gradient: "from-green-400 via-teal-400 to-blue-500",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    linkedin: "https://www.linkedin.com/in/sarah-chen/"
+  },
+   
 ];
 
-export default function Team() {
+export default function TeamCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const containerRef = useRef(null);
-  const cardRefs = useRef([]);
-  const contentRef = useRef(null);
+  const [visibleCards, setVisibleCards] = useState([0, 1, 2, 3, 4]);
   const carouselRef = useRef(null);
-  const animationRef = useRef(null);
 
-  // Initialize card refs and setup rotation animation
-  useEffect(() => {
-    // Initialize array with the correct length
-    cardRefs.current = new Array(teamMembers.length).fill(null);
-
-    // Create rotation animation
-    const startRotation = () => {
-      if (!isPaused && carouselRef.current) {
-        // Calculate total width of all members (including the extra first member at end)
-        const itemWidth = 176; // 144px (w-36) + 32px (gap-8)
-        const totalWidth = itemWidth * (teamMembers.length + 1); // +1 for the extra first member
-
-        animationRef.current = gsap.to(carouselRef.current, {
-          x: -totalWidth,
-          duration: teamMembers.length * 3, // 3 seconds per member
-          ease: "none",
-          repeat: -1,
-          onUpdate: () => {
-            // Calculate progress and update current index
-            const progress = Math.abs(gsap.getProperty(carouselRef.current, "x"));
-            const currentSlide = Math.floor((progress / totalWidth) * teamMembers.length) % teamMembers.length;
-            
-            if (currentSlide !== currentIndex) {
-              const tl = gsap.timeline();
-              
-              // Animate previous image down
-              tl.to(cardRefs.current[currentIndex], {
-                scale: 1,
-                opacity: 0.7,
-                duration: 0.4,
-                ease: "power2.out"
-              }, 0);
-              
-              // Animate new image up
-              tl.to(cardRefs.current[currentSlide], {
-                scale: 1.25,
-                opacity: 1,
-                duration: 0.4,
-                ease: "back.out(1.7)"
-              }, 0);
-
-              // Update content
-              tl.to(contentRef.current, {
-                y: 20,
-                opacity: 0,
-                duration: 0.3,
-                ease: "power2.in"
-              }, 0)
-              .to(contentRef.current, {
-                y: 0,
-                opacity: 1,
-                duration: 0.5,
-                ease: "power3.out",
-                delay: 0.2
-              });
-
-              setCurrentIndex(currentSlide);
-            }
-          },
-          onRepeat: () => {
-            // Reset position and current index at the end of each cycle
-            gsap.set(carouselRef.current, { x: 0 });
-            setCurrentIndex(0);
-            
-            // Reset the visual state of all images
-            cardRefs.current.forEach((card, index) => {
-              gsap.to(card, {
-                scale: index === 0 ? 1.25 : 1,
-                opacity: index === 0 ? 1 : 0.7,
-                duration: 0.4,
-                ease: "power2.out"
-              });
-            });
-
-            // Reset content display
-            gsap.to(contentRef.current, {
-              y: 20,
-              opacity: 0,
-              duration: 0.3,
-              ease: "power2.in",
-              onComplete: () => {
-                gsap.to(contentRef.current, {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.5,
-                  ease: "power3.out"
-                });
-              }
-            });
-          }
-        });
-      }
-    };
-
-    startRotation();
-
-    return () => {
-      if (animationRef.current) {
-        animationRef.current.kill();
-      }
-    };
-  }, [isPaused]);
-
-  // Handle navigation
-  const navigate = (direction) => {
-    const newIndex = direction === 'next' 
-      ? (currentIndex + 1) % teamMembers.length
-      : (currentIndex - 1 + teamMembers.length) % teamMembers.length;
-
-    const tl = gsap.timeline();
-
-    // Animate profile images
-    cardRefs.current.forEach((card, index) => {
-      if (index === currentIndex) {
-        tl.to(card, {
-          scale: 1,
-          opacity: 0.7,
-          duration: 0.4,
-          ease: "power2.out"
-        }, 0);
-      }
-      else if (index === newIndex) {
-        tl.to(card, {
-          scale: 1.25,
-          opacity: 1,
-          duration: 0.4,
-          ease: "back.out(1.7)"
-        }, 0);
-      }
-    });
-
-    // Animate content
-    tl.to(contentRef.current, {
-      y: 20,
-      opacity: 0,
-      duration: 0.3,
-      ease: "power2.in"
-    }, 0)
-    .to(contentRef.current, {
-      y: 0,
-      opacity: 1,
-      duration: 0.5,
-      ease: "power3.out",
-      delay: 0.2
-    });
-
-    setCurrentIndex(newIndex);
+  const updateVisibleCards = (index) => {
+    const visible = [];
+    for (let i = 0; i < 5; i++) {
+      visible.push((index + i) % teamMembers.length);
+    }
+    setVisibleCards(visible);
   };
 
+  const handleNext = () => {
+    const newIndex = (currentIndex + 1) % teamMembers.length;
+    setCurrentIndex(newIndex);
+    updateVisibleCards(newIndex);
+  };
+
+  const handlePrev = () => {
+    const newIndex = (currentIndex - 1 + teamMembers.length) % teamMembers.length;
+    setCurrentIndex(newIndex);
+    updateVisibleCards(newIndex);
+  };
+
+  useEffect(() => {
+    updateVisibleCards(0);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gray-100 py-20 px-4">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-16 text-gray-800">
-          Our Expert Team
-        </h2>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 flex items-center justify-center p-8 relative">
+      
+      {/* Navigation Buttons on Left Side */}
+      <div className="absolute left-8 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-20">
+        <button
+          onClick={handlePrev}
+          className="bg-white rounded-xl p-3 hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110"
+          aria-label="Previous"
+        >
+          <ChevronLeft className="w-6 h-6 text-gray-800" />
+        </button>
 
-        <div className="flex items-center justify-center gap-8" ref={containerRef}>
-          {/* Prev Button */}
-          <button
-            onClick={() => {
-              setIsPaused(true);
-              if (animationRef.current) {
-                animationRef.current.pause();
-              }
-              navigate('prev');
-              setTimeout(() => setIsPaused(false), 5000);
-            }}
-            onMouseEnter={() => {
-              setIsPaused(true);
-              if (animationRef.current) {
-                animationRef.current.pause();
-              }
-            }}
-            onMouseLeave={() => setIsPaused(false)}
-            className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110"
+        <button
+          onClick={handleNext}
+          className="bg-white rounded-xl p-3 hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110"
+          aria-label="Next"
+        >
+          <ChevronRight className="w-6 h-6 text-gray-800" />
+        </button>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl w-full">
+        {/* Team Cards Carousel */}
+        <div className="relative overflow-hidden">
+          <div
+            ref={carouselRef}
+            className="flex gap-6 transition-transform duration-500 ease-out justify-center"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+            {visibleCards.map((memberIndex, idx) => {
+              const member = teamMembers[memberIndex];
+              const isCenter = idx === 2;
 
-          {/* Team Members */}
-          <div className="flex-1 max-w-4xl overflow-hidden">
-            <div className="relative">
-              {/* Member Images */}
-              <div className="overflow-hidden mb-16">
-                <div ref={carouselRef} className="flex gap-8" style={{ width: 'max-content', padding: '0 20px' }}>
-                  {[...teamMembers, ...teamMembers, teamMembers[0]].map((member, index) => (
-                    <div key={`${member.id}-${index}`} className="py-8">
-                      <div
-                        ref={el => cardRefs.current[index % teamMembers.length] = el}
-                        className={`w-36 h-36 rounded-full overflow-hidden cursor-pointer transition-transform duration-300 shadow-lg transform
-                          ${index % teamMembers.length === currentIndex ? 'scale-125 ring-4 ring-blue-500' : 'opacity-70 hover:opacity-100'}`}
-                        onClick={() => {
-                          const memberIndex = index % teamMembers.length;
-                          if (memberIndex !== currentIndex) {
-                            setIsPaused(true);
-                            if (animationRef.current) {
-                              animationRef.current.pause();
-                            }
+              return (
+                <div
+                  key={`${member.id}-${idx}`}
+                  className={`flex-shrink-0 transition-all duration-500 ${
+                    isCenter ? "scale-100 opacity-100" : "scale-90 opacity-60"
+                  }`}
+                  style={{ width: "280px" }}
+                >
+                  <div
+                    className={`bg-black/40 ${member.gradient} rounded-3xl p-8 shadow-2xl h-96 flex flex-col items-center justify-between relative overflow-hidden`}
+                  >
+                    <div className="absolute inset-0 bg-black opacity-10"></div>
 
-                            const tl = gsap.timeline();
-                            tl.to(cardRefs.current[currentIndex], {
-                              scale: 1,
-                              opacity: 0.7,
-                              duration: 0.4,
-                              ease: "power2.out"
-                            }, 0)
-                            .to(cardRefs.current[memberIndex], {
-                              scale: 1.25,
-                              opacity: 1,
-                              duration: 0.4,
-                              ease: "back.out(1.7)"
-                            }, 0)
-                            .to(contentRef.current, {
-                              y: 20,
-                              opacity: 0,
-                              duration: 0.3,
-                              ease: "power2.in"
-                            }, 0)
-                            .to(contentRef.current, {
-                              y: 0,
-                              opacity: 1,
-                              duration: 0.5,
-                              ease: "power3.out",
-                              delay: 0.2
-                            });
-
-                            setCurrentIndex(memberIndex);
-                            setTimeout(() => setIsPaused(false), 5000);
-                          }
-                        }}
-                        onMouseEnter={() => {
-                          setIsPaused(true);
-                          if (animationRef.current) {
-                            animationRef.current.pause();
-                          }
-                        }}
-                        onMouseLeave={() => setIsPaused(false)}
-                      >
-                        <img
-                          src={member.image}
-                          alt={member.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                    {/* Avatar */}
+                    <div className="relative z-10 w-48 h-48 rounded-3xl overflow-hidden bg-white/20 backdrop-blur-sm shadow-xl">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                  ))}
+
+                    {/* Info */}
+                    <div className="relative z-10 text-center">
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <Award className="w-5 h-5 text-white" />
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-blue-400 transition"
+                        >
+                          <Linkedin className="w-5 h-5 text-white" />
+                        </a>
+                      </div>
+
+                      <h3 className="text-white font-bold text-xl mb-1">
+                        {member.role}
+                      </h3>
+                      <p className="text-white text-2xl font-bold mb-1">
+                        {member.name}
+                      </p>
+                      <p className="text-white/90 text-sm">
+                        [ {member.specialty} ]
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              {/* Member Details */}
-              <div 
-                ref={contentRef}
-                className="text-center bg-white rounded-xl shadow-lg p-8"
-              >
-                <h3 className="text-3xl font-bold text-gray-800 mb-2">
-                  {teamMembers[currentIndex].name}
-                </h3>
-                <p className="text-blue-600 font-semibold text-xl mb-2">
-                  {teamMembers[currentIndex].role}
-                </p>
-                <p className="text-purple-600 font-medium mb-4">
-                  {teamMembers[currentIndex].expertise}
-                </p>
-                <p className="text-gray-600">
-                  {teamMembers[currentIndex].description}
-                </p>
-              </div>
-            </div>
+              );
+            })}
           </div>
+        </div>
 
-          {/* Next Button */}
-          <button
-            onClick={() => {
-              setIsPaused(true);
-              if (animationRef.current) {
-                animationRef.current.pause();
-              }
-              navigate('next');
-              setTimeout(() => setIsPaused(false), 5000);
-            }}
-            onMouseEnter={() => {
-              setIsPaused(true);
-              if (animationRef.current) {
-                animationRef.current.pause();
-              }
-            }}
-            onMouseLeave={() => setIsPaused(false)}
-            className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+        {/* Progress Indicator */}
+        <div className="flex justify-center gap-2 mt-12">
+          {teamMembers.map((_, index) => (
+            <div
+              key={index}
+              className={`h-1 rounded-full transition-all duration-300 ${
+                index === currentIndex
+                  ? "w-16 bg-yellow-400"
+                  : "w-8 bg-gray-600"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </div>
