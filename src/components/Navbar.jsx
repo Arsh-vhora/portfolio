@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 
 function Navbar() {
-  const navItems = ['Home', 'About', 'Project', 'Services', 'Team', 'Career', 'Contact']
+  const navItems = ['Project', 'Services', 'Team', 'Contact']
+  const [showTop, setShowTop] = useState(false);
 
   const navRef = useRef(null)
   const linksRef = useRef([])
@@ -42,28 +43,84 @@ function Navbar() {
     return () => ctx.revert()
   }, [])
 
-  return (
-    <header
-      className="w-full fixed top-0 z-50 backdrop-blur-md bg-white/80 border-b border-gray-100"
-      ref={navRef}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="logo font-bold text-xl text-gray-900">Insansa</div>
 
-        <nav className="flex gap-8 items-center">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors"
-              ref={addToLinks}
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
+
+
+  // new effect for the navbar
+   useEffect(() => {
+
+    let lastY = window.scrollY;
+
+    const controlNavbar = () => {
+      //this function will call on each scroll
+
+      const currentY = window.scrollY;
+      const diff = currentY-lastY;
+
+      if (diff>40 && currentY>80) {
+        //going down then hide only show the second strip
+        setShowTop(false);
+        lastY = currentY;
+      } else if(diff<-40) {
+        //goes up then show the both
+        setShowTop(true);
+        lastY = currentY;
+      }
+      
+    };
+
+    window.addEventListener("scroll", controlNavbar);
+
+    return () => {
+      window.removeEventListener("scroll", controlNavbar);
+    };
+  }, []);
+
+
+  useEffect(()=>{
+
+
+    console.log(showTop);
+  },[showTop]);
+
+  return (
+<header
+  ref={navRef}
+  className={`fixed top-8 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
+    backdrop-blur-md bg-black/40 border-b border-gray-100 flex items-center justify-center 
+    ${showTop ? 'w-1/2 md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-full'}
+  `}
+>
+  <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
+    {/* Logo */}
+    <div
+      className={`font-bold text-xl text-white transition-all duration-500 
+        ${showTop ? 'text-2xl' : 'text-lg'}
+      `}
+    >
+      Insansa
+    </div>
+
+    {/* Navigation */}
+    <nav className="flex gap-8 items-center">
+      {navItems
+        .slice(0, showTop ? navItems.length : 3) // <-- show only 3 when scrolled
+        .map((item) => (
+          <a
+            key={item}
+            href={`#${item.toLowerCase()}`}
+            className={`text-gray-200 hover:text-white font-medium text-sm transition-colors duration-300
+              ${!showTop ? 'opacity-90 text-xs' : ''}
+            `}
+            ref={addToLinks}
+          >
+            {item}
+          </a>
+        ))}
+    </nav>
+  </div>
+</header>
+
   )
 }
 
