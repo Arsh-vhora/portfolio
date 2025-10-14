@@ -48,7 +48,7 @@ export default function Hero() {
       <section className=" flex flex-col mt-64 items-center justify-center text-center px-42 bg-transparent">
       {/* Heading */}
       <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6">
-        Building next Generation Projects with AI powering <span className="text-green-600">Insansa Tech</span>
+        Building next Generation Projects with AI powering <span className="text-blue-600">Insansa Tech</span>
       </h1>
 
       {/* Subtext */}
@@ -59,11 +59,11 @@ export default function Hero() {
 
       {/* CTA Buttons */}
       <div className="flex gap-4">
-        {/* <button className="px-6 py-3 rounded-full bg-green-600 text-white font-semibold text-lg hover:bg-green-700 transition-all duration-300 shadow-md hover:shadow-xl">
+        {/* <button className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold text-lg hover:bg-blue-700 transition-all duration-300 shadow-md hover:shadow-xl">
           
           </button> */}
 
-        <button className="explr px-6 py-3 rounded-full border-2 border-green-300 text-gray-700 font-semibold text-lg hover:bg-gray-100 transition-all duration-300">
+        <button className="explr px-6 py-3 rounded-full border-2 border-blue-300 text-gray-700 font-semibold text-lg hover:bg-gray-100 transition-all duration-300">
           Explore More        
         </button>
       </div>

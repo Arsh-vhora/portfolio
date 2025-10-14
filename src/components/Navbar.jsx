@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import insansaLogo from "../assets/insansa_logo.png"
 gsap.registerPlugin(ScrollTrigger)
 
 function Navbar() {
@@ -110,19 +110,12 @@ function Navbar() {
     };
   }, []);
 
-
-  useEffect(()=>{
-
-
-    console.log(showTop);
-  },[showTop]);
-
   return (
 <header
   ref={navRef}
-  className={`fixed top-8 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
-    backdrop-blur-md bg-black/40 border-b border-gray-100 flex items-center justify-center 
-    ${showTop ? 'w-full md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-full'}
+  className={`fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
+    backdrop-blur-md bg-black/40 border-gray-400 flex items-center justify-center 
+    ${showTop ? 'w-full md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-xl'}
   `}
 >
   <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
@@ -130,20 +123,21 @@ function Navbar() {
     <div
       className={`font-bold text-xl text-white transition-all duration-500 
         ${showTop ? 'text-2xl' : 'text-lg'}
-      `}
+        `}
     >
+        {/* <img src={insansaLogo} alt="insansa logo" height={80} width={80} /> */}
       Insansa
     </div>
 
     {/* Navigation */}
     <nav className="flex gap-8 items-center">
       {navItems
-        .slice(0, showTop ? navItems.length : 3) // <-- show only 3 when scrolled
+        // .slice(0, showTop ? navItems.length : 3) // <-- show only 3 when scrolled
         .map((item) => (
           <a
             key={item}
             href={`#${item.toLowerCase()}`}
-            className={`text-gray-200 hover:text-white font-medium text-sm transition-colors duration-300
+            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300
               ${!showTop ? 'opacity-90 text-xs' : ''}
             `}
             ref={addToLinks}

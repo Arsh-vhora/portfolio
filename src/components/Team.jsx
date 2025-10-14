@@ -37,7 +37,7 @@ const teamMembers = [
     role: "SDE",
     specialty: "Backend Developer",
     gradient: "from-purple-500 via-pink-500 to-blue-500",
-    image: "https://thebaljitsingh.netlify.app/assets/baljit-CWxbJFD8.jpg",
+    image: "",//https://thebaljitsingh.netlify.app/assets/baljit-CWxbJFD8.jpg
     linkedin: "https://www.linkedin.com/in/stas-khorunzhyi/"
   },
   {
