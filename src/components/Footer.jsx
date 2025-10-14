@@ -38,7 +38,6 @@ function Footer() {
       // Animate footer background
       tl.from(footerRef.current, {
         opacity: 0,
-        y: 100,
         duration: 1,
         ease: "power3.out"
       })
