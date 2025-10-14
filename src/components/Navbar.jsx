@@ -138,7 +138,7 @@ function Navbar() {
             key={item}
             href={`#${item.toLowerCase()}`}
             className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300
-              ${!showTop ? 'opacity-90 text-xs' : ''}
+              ${!showTop ? 'opacity-90 text-sm' : ''}
             `}
             ref={addToLinks}
           >

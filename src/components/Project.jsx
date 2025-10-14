@@ -39,15 +39,15 @@ export default function Project() {
       image: "https://picsum.photos/id/1043/800/500",
       side: "left",
     },
-    //  {
-    //   id: 3,
-    //   progress: 0.55,
-    //   title: "SaaS Dashboard",
-    //   overview:
-    //     "Realtime analytics dashboard with motion‑enhanced charts, onboarding tours, and delightful empty states.",
-    //   image: "https://picsum.photos/id/1043/800/500",
-    //   side: "right",
-    // },
+    {
+      id: 3,
+      progress: 0.18,
+      title: "SaaS Dashboard",
+      overview:
+        "Realtime analytics dashboard with motion‑enhanced charts, onboarding tours, and delightful empty states.",
+      image: "https://picsum.photos/id/1043/800/500",
+      side: "right",
+    },
   ];
   const cardRefs = useRef([]);
 
@@ -65,33 +65,80 @@ export default function Project() {
     gsap.set(svgRef.current, { opacity: 1 });
     gsap.set(motionSVGRef.current, { scale: 1, autoAlpha: 1 });
     gsap.set(tractorRef.current, { transformOrigin: "50% 50%" });
-
+    
+    // Declare variables before using them
     let rotateTo = gsap.quickTo(tractorRef.current, "rotation"),
       prevDirection = 0;
-
-    // Create scroll-triggered motion path animation for the moving icon
+    
+    // WORKING MOTION PATH ANIMATION - White circle follows black path on scroll
+    console.log("Setting up motion path animation...");
+    console.log("MotionPathRef:", motionPathRef.current);
+    console.log("MotionSVGRef:", motionSVGRef.current);
+    
+    // Ensure MotionPathPlugin is loaded
+    if (typeof MotionPathPlugin !== 'undefined') {
+      console.log("MotionPathPlugin is loaded");
+    } else {
+      console.error("MotionPathPlugin is NOT loaded!");
+    }
+    
     gsap.to(motionSVGRef.current, {
+      motionPath: {
+        path: motionPathRef.current,
+        align: motionPathRef.current,
+        alignOrigin: [0.5, 0.5],
+        autoRotate: true,
+      },
       scrollTrigger: {
-        trigger: motionPathRef.current,
-        start: "top bottom",
-        end: "bottom top",
+        trigger: svgRef.current,
+        start: "top top",
+        end: "bottom bottom",
         scrub: 1,
-        // markers: true,
+        // markers: false,
         onUpdate: (self) => {
           if (prevDirection !== self.direction) {
             rotateTo(self.direction === 1 ? 0 : -180);
             prevDirection = self.direction;
           }
         },
+        onStart: () => {
+          console.log("Motion path animation STARTED!");
+        },
+        onComplete: () => {
+          console.log("Motion path animation COMPLETED!");
+        },
       },
-      ease: pathEase(motionPathRef.current),
-      motionPath: {
-        path: motionPathRef.current,
-        align: motionPathRef.current,
-        alignOrigin: [0.5, 0.5],
-        autoRotate: 90,
-      },
+      ease: "none",
     });
+    
+    // FALLBACK: If motion path doesn't work, try alternative approach
+    setTimeout(() => {
+      if (!motionSVGRef.current && motionSVGRef.current.style.transform === '') {
+        console.log("Motion path failed, trying alternative approach...");
+        
+        // Alternative: Manual position calculation along path
+        const path = motionPathRef.current;
+        const pathLength = path.getTotalLength();
+        
+        gsap.to(motionSVGRef.current, {
+          scrollTrigger: {
+            trigger: svgRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 4,
+            onUpdate: (self) => {
+              const progress = self.progress;
+              const point = path.getPointAtLength(progress * pathLength);
+              
+              gsap.set(motionSVGRef.current, {
+                x: point.x,
+                y: point.y,
+              });
+            },
+          },
+        });
+      }
+    }, 1000);
 
     // Position 3 project labels along the path in side gaps
     const positionLabels = () => {
@@ -124,21 +171,23 @@ export default function Project() {
 
     positionLabels();
     window.addEventListener("resize", positionLabels);
-    // Animate alternating project cards on scroll
+    // Animate alternating project cards on scroll - synced with motion path
     cardRefs.current.forEach((el, idx) => {
       if (!el) return;
       const isLeft = projects[idx]?.side === "left";
-      gsap.set(el, { x: isLeft ? -80 : 80, autoAlpha: 0 });
+      gsap.set(el, { x: isLeft ? -100 : 100, autoAlpha: 0, y: 20 });
       gsap.to(el, {
         scrollTrigger: {
           trigger: el,
           start: "top 80%",
           end: "bottom 60%",
           toggleActions: "play none none reverse",
+          scrub: 1.5,
         },
         x: 0,
+        y: 0,
         autoAlpha: 1,
-        duration: 0.8,
+        duration: 1.2,
         ease: "power2.out",
       });
     });
@@ -220,19 +269,19 @@ export default function Project() {
   }
 
   return (
-    <div className="relative isolate h-full bg-white flex flex-col items-center justify-center px-6 mb-64 md:px-10 lg:px-16 py-12 md:py-20">
+    <div className="relative isolate h-full bg-white flex flex-col items-center justify-center px-6  md:px-10 lg:px-16 py-12 md:py-20">
       <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-12 md:mb-16 text-center">
         Explore Our Projects
       </h2>
 
       {/* Curved path with moving icon */}
-      <div className="relative w-full flex justify-center pb-20 md:pb-28 min-h-[600px] md:min-h-[800px]">
+      <div className="relative w-full flex justify-center items-start pb-20 md:pb-1 min-h-[800px] md:min-h-[800px] z-20">
         <svg
           ref={svgRef}
           id="linesvg"
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 869 1002"
-          className="block w-full max-w-5xl h-auto overflow-visible"
+          viewBox="0 0 869 1800"
+          className="block w-full max-w-5xl h-auto overflow-visible -mt-40"
         >
         <style>{`
           .st0 {
@@ -249,26 +298,14 @@ export default function Project() {
           ref={motionPathRef}
           id="motionPath"
           className="st0"
-          d="M455.395,183.31 C152.773,390.548 92.401,646.162 250.215,727.041 453.479,831.213 835.629,715.412 832.33,924.268 830.006,1071.385 20.339,1040.965 22.58,1206.204 24.517,1348.994 835.125,1320.378 832.275,1445.504 827.175,1669.362 57.235,1623.348 56.673,1760.63 55.674,2004.272 837.157,1936.609 837.205,2053.845 837.283,2246.807 137.92199,2252.96102 137.92199,2252.96102 "
+          d="M455.395,183.31 C152.773,390.548 92.401,646.162 250.215,727.041 453.479,831.213 835.629,715.412 832.33,924.268 830.006,1071.385 20.339,1040.965 22.58,1206.204 24.517,1348.994 835.125,1320.378 832.275,1445.504 827.175,1669.362 57.235,1623.348 56.673,1760.63"
+
         />
 
         <g ref={motionSVGRef} id="motionSVG" className="pointer-events-none">
           <g ref={tractorRef} id="logo">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="48"
-              height="48"
-              viewBox="0 0 24 24"
-            >
-              <path
-                fill="none"
-                stroke="#2563eb"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="m22 2l-7 20l-4-9l-9-4zm0 0L11 13"
-              />
-            </svg>
+            <circle r="45" cx="50" cy="50" fill="white" />
+
           </g>
         </g>
         </svg>
@@ -277,7 +314,7 @@ export default function Project() {
       </div>
 
       {/* Alternating project sections */}
-      <div className="w-full max-w-6xl space-y-12 md:space-y-16">
+      <div className="absolute w-full max-w-6xl space-y-12 md:space-y-17 z-50 pb-20 md:pb-20 mt-[0rem] min-h-[900] md:min-h-[900px]">
         {projects.map((proj, i) => (
           <section
             key={`card-${proj.id}`}
@@ -286,7 +323,7 @@ export default function Project() {
               proj.side === "left" ? "" : "md:[&>*:first-child]:order-2"
             }`}
           >
-            <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200">
+            <div className="rounded-2xl bg-red-500 overflow-hidden shadow-md border border-gray-200">
               <img src={proj.image} alt={proj.title} className="w-full h-64 md:h-80 object-cover" />
             </div>
             <div>
