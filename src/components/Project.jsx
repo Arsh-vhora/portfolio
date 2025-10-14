@@ -13,11 +13,17 @@ export default function Project() {
 
   useEffect(() => {
     // Ensure all elements exist
-    if (!svgRef.current || !motionPathRef.current || !motionSVGRef.current || !tractorRef.current) return;
+    if (
+      !svgRef.current ||
+      !motionPathRef.current ||
+      !motionSVGRef.current ||
+      !tractorRef.current
+    )
+      return;
 
     // Set initial states
     gsap.set(svgRef.current, { opacity: 1 });
-    gsap.set(motionSVGRef.current, { scale: 0.7, autoAlpha: 1 });
+    gsap.set(motionSVGRef.current, { scale: 0.1, autoAlpha: 1 });
     gsap.set(tractorRef.current, { transformOrigin: "50% 50%" });
 
     let rotateTo = gsap.quickTo(tractorRef.current, "rotation"),
@@ -70,8 +76,7 @@ export default function Project() {
       minIndex = 0,
       smooth = [0],
       minChange = (1 / l) * 0.6,
-      smoothRange =
-        config.smooth === true ? 7 : Math.round(config.smooth) || 0,
+      smoothRange = config.smooth === true ? 7 : Math.round(config.smooth) || 0,
       fullSmoothRange = smoothRange * 2,
       getClosest = (p) => {
         while (positions[minIndex] <= p && minIndex++ < l) {}
@@ -134,8 +139,8 @@ export default function Project() {
         <style>{`
           .st0 {
             fill: none;
-            stroke: red;
-            stroke-width: 10;
+            stroke: black;
+            stroke-width: 4;
             stroke-linecap: round;
             stroke-linejoin: round;
             stroke-miterlimit: 10;
@@ -150,7 +155,7 @@ export default function Project() {
         />
 
         <g ref={motionSVGRef} id="motionSVG">
-          <g ref={tractorRef} id="tractor">
+          {/* <g ref={tractorRef} id="tractor">
             <path
               d="M589.3 260.9v30H371.4v-30H268.9v513h117.2v-304l109.7-99.1h202.1V260.9z"
               fill="#E1F0FF"
@@ -159,6 +164,43 @@ export default function Project() {
               d="M516.1 371.1l-122.9 99.8v346.8h370.4V371.1z"
               fill="#E1F0FF"
             ></path>
+          </g> */}
+          <g ref={motionSVGRef} id="motionSVG">
+            <g ref={tractorRef} id="logo">
+              {/* <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="700"
+                height="700"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{
+                  color: "#2563eb", // Tailwind blue-600
+                  cursor: "pointer",
+                  filter: "drop-shadow(0 0 12px rgba(37,99,235,0.6))",
+                }}
+              >
+                <path d="M2 5v14l9-7Zm11 0v14l9-7Z" />
+              </svg> */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="300"
+                height="300"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m22 2l-7 20l-4-9l-9-4zm0 0L11 13"
+                />
+              </svg>
+            </g>
           </g>
         </g>
       </svg>
