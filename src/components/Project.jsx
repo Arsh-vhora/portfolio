@@ -325,12 +325,12 @@ export default function Project() {
       </div>
 
       {/* Alternating project sections */}
-      <div className="absolute w-full max-w-6xl space-y-12 md:space-y-17 z-50 pb-20 md:pb-20 mt-[0rem] min-h-[900] md:min-h-[900px]">
+      <div className="absolute w-full max-w-6xl space-y-12 md:space-y-17 z-40  pb-20 md:pb-20 mt-[15rem] min-h-[900] md:min-h-[900px]">
         {projects.map((proj, i) => (
           <section
             key={`card-${proj.id}`}
             ref={(el) => (cardRefs.current[i] = el)}
-            className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center ${
+            className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center  ${
               proj.side === "left" ? "" : "md:[&>*:first-child]:order-2"
             }`}
           >
@@ -343,7 +343,6 @@ export default function Project() {
               <ul className="list-disc ml-5 text-gray-700 space-y-1">
                 <li>Feature highlight one</li>
                 <li>Feature highlight two</li>
-                <li>Feature highlight three</li>
               </ul>
             </div>
           </section>
