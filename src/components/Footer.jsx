@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -85,7 +86,7 @@ function Footer() {
   }, [])
 
   return (
-    <footer 
+    <footer id="contact"
       ref={footerRef}
       className="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12"
     >
@@ -105,15 +106,24 @@ function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-200">Quick Links</h3>
             <ul className="space-y-2">
-              {['Home', 'About', 'Services', 'Projects', 'Team'].map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
+              {[
+                { label: 'Home', id: 'home' },
+                { label: 'About', id: 'about' },
+                { label: 'Services', id: 'services' },
+                { label: 'Projects', id: 'project' },
+                { label: 'Team', id: 'team' },
+              ].map((item) => (
+                <li key={item.label}>
+                  <button
+                    onClick={() => {
+                      const el = document.getElementById(item.id)
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }}
                     className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
                     ref={addToLinks}
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -125,13 +135,16 @@ function Footer() {
             <ul className="space-y-2">
               {['Web Development', 'Mobile Apps', 'UI/UX Design', 'Consulting', 'Support'].map((item) => (
                 <li key={item}>
-                  <a
-                    href="#services"
+                  <button
+                    onClick={() => {
+                      const el = document.getElementById('services')
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }}
                     className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
                     ref={addToLinks}
                   >
                     {item}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>

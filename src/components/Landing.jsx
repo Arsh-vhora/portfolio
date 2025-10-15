@@ -2,6 +2,8 @@ import React from 'react'
 import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
+import WorkExperiance from './WorkExperiance'
+
 
 export default function Landing() {
   return (
@@ -19,6 +21,7 @@ export default function Landing() {
     </div>
     
    <Hero/>
+  <WorkExperiance />
    <TrustedBy/>
    <Project/>
   

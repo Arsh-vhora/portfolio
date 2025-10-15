@@ -3,9 +3,10 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import insansaLogo from "../assets/insansa_logo.png"
 gsap.registerPlugin(ScrollTrigger)
+import { Link } from 'react-router-dom'
 
 function Navbar() {
-  const navItems = ['Project', 'Services', 'Team', 'Contact']
+  const navItems = ['Project', 'About', 'Team', 'Contact']
   const [showTop, setShowTop] = useState(true);
 ``
   const navRef = useRef(null)
@@ -131,20 +132,35 @@ function Navbar() {
 
     {/* Navigation */}
     <nav className="flex gap-8 items-center">
-      {navItems
-        // .slice(0, showTop ? navItems.length : 3) // <-- show only 3 when scrolled
-        .map((item) => (
-          <a
+      {navItems.map((item) => {
+        const idMap = {
+          Project: 'project',
+          About: 'about',
+          Services: 'services',
+          Team: 'team',
+          Contact: 'contact',
+        }
+        const targetId = idMap[item]
+
+        const handleClick = (e) => {
+          e.preventDefault()
+          const el = document.getElementById(targetId)
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+        }
+
+        return (
+          <button
             key={item}
-            href={`#${item.toLowerCase()}`}
-            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300
-              ${!showTop ? 'opacity-90 text-sm' : ''}
-            `}
+            onClick={handleClick}
+            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
             ref={addToLinks}
           >
             {item}
-          </a>
-        ))}
+          </button>
+        )
+      })}
     </nav>
   </div>
 </header>
