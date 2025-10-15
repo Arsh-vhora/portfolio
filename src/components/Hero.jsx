@@ -1,9 +1,12 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap';
 import TrustedBy from './TrustedBy';
 
 
 export default function Hero() {
+
+  const containerRef = useRef(null)
+  const highlightRef = useRef(null)
 
   useEffect(() => {
 
@@ -38,6 +41,38 @@ export default function Hero() {
       ease:"back.out(1.7)"
     }, "-=0.8")
 
+    // Cursor-follow highlight setup (null-safe)
+    const el = containerRef.current
+    const hl = highlightRef.current
+    if (el && hl) {
+      gsap.set(hl, { x: 0, y: 0, scale: 0.6, opacity: 0, transformOrigin: '50% 50%' })
+
+      const onMove = (e) => {
+        const rect = el.getBoundingClientRect()
+        const x = e.clientX - rect.left
+        const y = e.clientY - rect.top
+        gsap.to(hl, { x, y, duration: 0.35, ease: 'power3.out', opacity: 1, scale: 1 })
+      }
+
+      const onEnter = () => {
+        gsap.to(hl, { scale: 1.15, duration: 0.28, ease: 'power3.out', opacity: 1 })
+      }
+
+      const onLeave = () => {
+        gsap.to(hl, { scale: 0.6, opacity: 0, duration: 0.45, ease: 'power3.out' })
+      }
+
+      el.addEventListener('mousemove', onMove)
+      el.addEventListener('mouseenter', onEnter)
+      el.addEventListener('mouseleave', onLeave)
+      return () => {
+        if (el) {
+          el.removeEventListener('mousemove', onMove)
+          el.removeEventListener('mouseenter', onEnter)
+          el.removeEventListener('mouseleave', onLeave)
+        }
+      }
+    }
 
   }, []);
     
@@ -45,7 +80,14 @@ export default function Hero() {
   return (
     <div className='flex flex-col h-screen'>
 
-      <section className=" flex flex-col mt-64 items-center justify-center text-center px-42 bg-transparent">
+      <section ref={containerRef} className="relative overflow-hidden flex flex-col mt-64 items-center justify-center text-center px-42 bg-transparent">
+      {/* highlight element (follows cursor) */}
+      <div
+        ref={highlightRef}
+        aria-hidden
+        className="pointer-events-none absolute w-44 h-44 rounded-full bg-gradient-to-br from-blue-300/30 to-purple-400/25 blur-xl"
+        style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }}
+      />
       {/* Heading */}
       <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6">
         Building next Generation Projects with AI powering <span className="text-blue-600">Insansa Tech</span>

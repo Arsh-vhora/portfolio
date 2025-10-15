@@ -2,8 +2,9 @@ import React from 'react'
 import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
-import FaqComponent from "../components/FaqComponent"
+import WorkExperiance from './WorkExperiance'
 import Team from '../components/Team'
+import FaqComponent from "../components/FaqComponent"
 
 export default function Landing() {
   return (
@@ -21,6 +22,7 @@ export default function Landing() {
     </div>
     
    <Hero/>
+  <WorkExperiance />
    <TrustedBy/>
    <Project/>
     <Team/>

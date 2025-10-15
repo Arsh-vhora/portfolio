@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
-import { BrowserRouter, Route, Routes } from "react-router";
 import MainLayout from "./components/MainLayout";
 import Landing from "./components/Landing";
 import About from "./pages/About";

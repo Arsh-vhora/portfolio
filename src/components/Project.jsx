@@ -113,7 +113,7 @@ export default function Project() {
     
     // FALLBACK: If motion path doesn't work, try alternative approach
     setTimeout(() => {
-      if (!motionSVGRef.current && motionSVGRef.current.style.transform === '') {
+      if (!motionSVGRef.current || (motionSVGRef.current && motionSVGRef.current.style && motionSVGRef.current.style.transform === '')) {
         console.log("Motion path failed, trying alternative approach...");
         
         // Alternative: Manual position calculation along path
@@ -269,7 +269,7 @@ export default function Project() {
   }
 
   return (
-    <div className="relative isolate h-full white flex flex-col items-center justify-center px-6  md:px-10 lg:px-16 py-12 md:py-20">
+    <div id="project" className="relative isolate h-full bg-white flex flex-col items-center justify-center px-6  md:px-10 lg:px-16 py-12 md:py-20">
       <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-12 md:mb-16 text-center">
         Explore Our Projects
       </h2>
