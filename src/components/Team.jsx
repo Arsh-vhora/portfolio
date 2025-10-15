@@ -106,7 +106,7 @@ export default function TeamCarousel() {
   }, []);
 
   return (
-    <section className="team-section relative min-h-screen bg-white flex items-center justify-center px-12 py-20">
+    <section className="team-section relative min-h-screen flex items-center justify-center px-12 py-20">
       {/* Left Navigation */}
       <div className="absolute left-22 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-20">
         <button
@@ -141,14 +141,14 @@ export default function TeamCarousel() {
               return (
                 <div
                   key={`${member.id}-${idx}`}
-                  className={`team-card flex-shrink-0 transition-all duration-500 ${
+                  className={`team-card flex-shrink-0 transition-all duration-500 mb-4 ${
                     isCenter ? "scale-100 opacity-100" : "scale-90 opacity-60"
                   }`}
                   style={{ width: "260px" }}
                 >
-                  <div className="relative bg-white border border-gray-200 rounded-2xl shadow-xl p-6 h-96 flex flex-col items-center justify-between transition-transform duration-300 hover:scale-[1.03]">
+                  <div className="relative bg-white border border-gray-200 rounded-2xl shadow-xl h-96 flex flex-col items-center justify-between transition-transform duration-300 hover:scale-[1.03]">
                     {/* Avatar */}
-                    <div className="relative z-10 w-40 h-40 rounded-2xl overflow-hidden border border-gray-200 shadow-md">
+                    <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-gray-200 shadow-md">
                       <img
                         src={member.image}
                         alt={member.name}
@@ -157,17 +157,9 @@ export default function TeamCarousel() {
                     </div>
 
                     {/* Info */}
-                    <div className="relative z-10 text-center">
+                    <div className="relative z-10 text-center pb-4">
                       <div className="flex items-center justify-center gap-3 mb-2">
-                        <Award className="w-5 h-5 text-blue-600" />
-                        <a
-                          href={member.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-blue-600 transition"
-                        >
-                          <Linkedin className="w-5 h-5 text-gray-600 hover:text-blue-600" />
-                        </a>
+                        
                       </div>
                       <h3 className="text-gray-800 font-semibold text-lg">
                         {member.role}
@@ -175,9 +167,7 @@ export default function TeamCarousel() {
                       <p className="text-blue-800 font-bold text-2xl">
                         {member.name}
                       </p>
-                      <p className="text-gray-500 text-sm mt-1">
-                        [ {member.specialty} ]
-                      </p>
+                      
                     </div>
                   </div>
                 </div>
