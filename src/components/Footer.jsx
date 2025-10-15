@@ -47,20 +47,20 @@ function Footer() {
       tl.from(linksRef.current, {
         opacity: 0,
         y: 20,
-        stagger: 0.1,
+        // stagger: 0.1,
         duration: 0.6,
         ease: "back.out(1.7)"
       }, "-=0.5")
 
       // Animate social icons with bounce
       tl.from(socialIconsRef.current, {
-        scale: 0,
+        // scale: 0,
         rotation: -180,
         opacity: 0,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: "elastic.out(1, 0.5)"
-      }, "-=0.5")
+        // stagger: 0.1,
+        // duration: 0.8,
+        // ease: "elastic.out(1, 0.5)"
+      }, "-=0.8")
 
       // Add hover animations to social icons
       socialIconsRef.current.forEach(icon => {
@@ -88,7 +88,7 @@ function Footer() {
   return (
     <footer id="contact"
       ref={footerRef}
-      className="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12"
+      className="bg-[#001F3F] text-white py-12"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

@@ -1,6 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Award, Linkedin } from 'lucide-react';
+import React, { useState, useRef, useEffect } from "react";
+import { ChevronLeft, ChevronRight, Award, Linkedin } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Ronak from "../assets/Ronak.jpg";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const teamMembers = [
   {
@@ -8,57 +12,41 @@ const teamMembers = [
     name: "Ronak Patel",
     role: "Full Stack Developer",
     specialty: "Backend Developer",
-    gradient: "from-orange-400 via-pink-400 to-blue-600",
     image: Ronak,
-    linkedin: "https://www.linkedin.com/in/patel-ronak27/"
+    linkedin: "https://www.linkedin.com/in/patel-ronak27/",
   },
- 
   {
     id: 2,
     name: "Ash Ghaemi",
     role: "Growth Marketing Lead",
     specialty: "ex-Investor",
-    gradient: "from-pink-500 via-orange-400 to-blue-600",
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ash",
-    linkedin: "https://www.linkedin.com/in/ash-ghaemi/"
+    image: 'https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764',
+    linkedin: "https://www.linkedin.com/in/ash-ghaemi/",
   },
   {
     id: 3,
     name: "Jacob Van",
     role: "Growth Marketing",
     specialty: "Creator (Youtuber)",
-    gradient: "from-blue-400 via-cyan-400 to-blue-600",
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Jacob",
-    linkedin: "https://www.linkedin.com/in/jacob-van/"
+    image: "https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764",
+    linkedin: "https://www.linkedin.com/in/jacob-van/",
   },
   {
     id: 4,
     name: "Baljit Singh",
-    role: "SDE",
+    role: "Software Engineer",
     specialty: "Backend Developer",
-    gradient: "from-purple-500 via-pink-500 to-blue-500",
-    image: "",//https://thebaljitsingh.netlify.app/assets/baljit-CWxbJFD8.jpg
-    linkedin: "https://www.linkedin.com/in/stas-khorunzhyi/"
+    image: Ronak,
+    linkedin: "https://www.linkedin.com/in/stas-khorunzhyi/",
   },
   {
     id: 5,
-    name: "Maebeam",
-    role: "Software Engineer",
-    specialty: "Early Team (Contributor)",
-    gradient: "from-gray-400 via-purple-400 to-blue-600",
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Mae",
-    linkedin: "#"
-  },
-  {
-    id: 6,
     name: "Sarah Chen",
     role: "Product Designer",
     specialty: "UX/UI Expert",
-    gradient: "from-green-400 via-teal-400 to-blue-500",
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
-    linkedin: "https://www.linkedin.com/in/sarah-chen/"
+    image: "https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764",
+    linkedin: "https://www.linkedin.com/in/sarah-chen/",
   },
-   
 ];
 
 export default function TeamCarousel() {
@@ -66,6 +54,7 @@ export default function TeamCarousel() {
   const [visibleCards, setVisibleCards] = useState([0, 1, 2, 3, 4]);
   const carouselRef = useRef(null);
 
+  // Visible card update
   const updateVisibleCards = (index) => {
     const visible = [];
     for (let i = 0; i < 5; i++) {
@@ -78,43 +67,68 @@ export default function TeamCarousel() {
     const newIndex = (currentIndex + 1) % teamMembers.length;
     setCurrentIndex(newIndex);
     updateVisibleCards(newIndex);
+    gsap.fromTo(
+      ".team-card",
+      { x: 60, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
+    );
   };
 
   const handlePrev = () => {
-    const newIndex = (currentIndex - 1 + teamMembers.length) % teamMembers.length;
+    const newIndex =
+      (currentIndex - 1 + teamMembers.length) % teamMembers.length;
     setCurrentIndex(newIndex);
     updateVisibleCards(newIndex);
+    gsap.fromTo(
+      ".team-card",
+      { x: -60, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
+    );
   };
 
   useEffect(() => {
     updateVisibleCards(0);
+
+    gsap.fromTo(
+      ".team-section",
+      { opacity: 0, y: 60 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".team-section",
+          start: "top 85%",
+        },
+      }
+    );
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 flex items-center justify-center p-8 relative">
-      
-      {/* Navigation Buttons on Left Side */}
-      <div className="absolute left-8 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-20">
+    <section className="team-section relative min-h-screen bg-white flex items-center justify-center px-12 py-20">
+      {/* Left Navigation */}
+      <div className="absolute left-22 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-20">
         <button
           onClick={handlePrev}
-          className="bg-white rounded-xl p-3 hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110"
-          aria-label="Previous"
+          className="bg-white border border-gray-200 rounded-xl p-3 hover:bg-blue-50 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-110"
         >
-          <ChevronLeft className="w-6 h-6 text-gray-800" />
+          <ChevronLeft className="w-6 h-6 text-blue-800" />
         </button>
-
         <button
           onClick={handleNext}
-          className="bg-white rounded-xl p-3 hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110"
-          aria-label="Next"
+          className="bg-white border border-gray-200 rounded-xl p-3 hover:bg-blue-50 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-110"
         >
-          <ChevronRight className="w-6 h-6 text-gray-800" />
+          <ChevronRight className="w-6 h-6 text-blue-800" />
         </button>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl w-full">
-        {/* Team Cards Carousel */}
+      {/* Carousel */}
+      <div className="max-w-6xl w-full">
+        <h2 className="text-center text-4xl md:text-5xl font-bold text-blue-900 mb-12">
+          Meet Our Team
+        </h2>
+
         <div className="relative overflow-hidden">
           <div
             ref={carouselRef}
@@ -127,18 +141,14 @@ export default function TeamCarousel() {
               return (
                 <div
                   key={`${member.id}-${idx}`}
-                  className={`flex-shrink-0 transition-all duration-500 ${
+                  className={`team-card flex-shrink-0 transition-all duration-500 ${
                     isCenter ? "scale-100 opacity-100" : "scale-90 opacity-60"
                   }`}
-                  style={{ width: "280px" }}
+                  style={{ width: "260px" }}
                 >
-                  <div
-                    className={`bg-black/40 ${member.gradient} rounded-3xl p-8 shadow-2xl h-96 flex flex-col items-center justify-between relative overflow-hidden`}
-                  >
-                    <div className="absolute inset-0 bg-black opacity-10"></div>
-
+                  <div className="relative bg-white border border-gray-200 rounded-2xl shadow-xl p-6 h-96 flex flex-col items-center justify-between transition-transform duration-300 hover:scale-[1.03]">
                     {/* Avatar */}
-                    <div className="relative z-10 w-48 h-48 rounded-3xl overflow-hidden bg-white/20 backdrop-blur-sm shadow-xl">
+                    <div className="relative z-10 w-40 h-40 rounded-2xl overflow-hidden border border-gray-200 shadow-md">
                       <img
                         src={member.image}
                         alt={member.name}
@@ -148,25 +158,24 @@ export default function TeamCarousel() {
 
                     {/* Info */}
                     <div className="relative z-10 text-center">
-                      <div className="flex items-center justify-center gap-2 mb-2">
-                        <Award className="w-5 h-5 text-white" />
+                      <div className="flex items-center justify-center gap-3 mb-2">
+                        <Award className="w-5 h-5 text-blue-600" />
                         <a
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-blue-400 transition"
+                          className="hover:text-blue-600 transition"
                         >
-                          <Linkedin className="w-5 h-5 text-white" />
+                          <Linkedin className="w-5 h-5 text-gray-600 hover:text-blue-600" />
                         </a>
                       </div>
-
-                      <h3 className="text-white font-bold text-xl mb-1">
+                      <h3 className="text-gray-800 font-semibold text-lg">
                         {member.role}
                       </h3>
-                      <p className="text-white text-2xl font-bold mb-1">
+                      <p className="text-blue-800 font-bold text-2xl">
                         {member.name}
                       </p>
-                      <p className="text-white/90 text-sm">
+                      <p className="text-gray-500 text-sm mt-1">
                         [ {member.specialty} ]
                       </p>
                     </div>
@@ -177,20 +186,18 @@ export default function TeamCarousel() {
           </div>
         </div>
 
-        {/* Progress Indicator */}
-        <div className="flex justify-center gap-2 mt-12">
+        {/* Progress Dots */}
+        <div className="flex justify-center gap-2 mt-10">
           {teamMembers.map((_, index) => (
             <div
               key={index}
               className={`h-1 rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? "w-16 bg-yellow-400"
-                  : "w-8 bg-gray-600"
+                index === currentIndex ? "w-16 bg-blue-600" : "w-8 bg-gray-300"
               }`}
             />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

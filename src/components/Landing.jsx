@@ -3,7 +3,8 @@ import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
 import WorkExperiance from './WorkExperiance'
-
+import Team from '../components/Team'
+import FaqComponent from "../components/FaqComponent"
 
 export default function Landing() {
   return (
@@ -24,6 +25,9 @@ export default function Landing() {
   <WorkExperiance />
    <TrustedBy/>
    <Project/>
+    <Team/>
+   
+   <FaqComponent/>
   
     
     </ div>

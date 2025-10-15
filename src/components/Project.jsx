@@ -303,10 +303,21 @@ export default function Project() {
         />
 
         <g ref={motionSVGRef} id="motionSVG" className="pointer-events-none">
-          <g ref={tractorRef} id="logo">
-            <circle r="45" cx="50" cy="50" fill="white" />
-
-          </g>
+           <g
+  ref={tractorRef}
+  id="logo"
+  dangerouslySetInnerHTML={{
+    __html: `
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24"
+           width="100"
+           height="100">
+        <path d="m16.707 13.293-4-4a1 1 0 0 0-1.414 0l-4 4A1 1 0 0 0 8 15h8a1 1 0 0 0 .707-1.707z"
+              fill="#ff8e31"/>
+      </svg>
+    `,
+  }}
+/>
         </g>
         </svg>
 
@@ -323,7 +334,7 @@ export default function Project() {
               proj.side === "left" ? "" : "md:[&>*:first-child]:order-2"
             }`}
           >
-            <div className="rounded-2xl bg-red-500 overflow-hidden shadow-md border border-gray-200">
+            <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200">
               <img src={proj.image} alt={proj.title} className="w-full h-64 md:h-80 object-cover" />
             </div>
             <div>
