@@ -80,7 +80,7 @@ export default function Hero() {
   return (
     <div className='flex flex-col h-screen'>
 
-      <section ref={containerRef} className="relative overflow-hidden flex flex-col mt-64 items-center justify-center text-center px-42 bg-transparent">
+      <section ref={containerRef} className="relative overflow-hidden flex flex-col h-full translate-y-12  items-center justify-center text-center px-42">
       {/* highlight element (follows cursor) */}
       <div
         ref={highlightRef}
