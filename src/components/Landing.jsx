@@ -2,6 +2,8 @@ import React from 'react'
 import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
+import FaqComponent from "../components/FaqComponent"
+import Team from '../components/Team'
 
 export default function Landing() {
   return (
@@ -21,6 +23,9 @@ export default function Landing() {
    <Hero/>
    <TrustedBy/>
    <Project/>
+    <Team/>
+   
+   <FaqComponent/>
   
     
     </ div>
