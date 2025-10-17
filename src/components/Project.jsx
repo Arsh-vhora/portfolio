@@ -10,6 +10,7 @@ export default function Project() {
   const motionSVGRef = useRef(null);
   const tractorRef = useRef(null);
   const motionPathRef = useRef(null);
+  const eraserPathRef = useRef(null);
   const labelRefs = useRef([]);
   const projects = [
     {
@@ -57,7 +58,8 @@ export default function Project() {
       !svgRef.current ||
       !motionPathRef.current ||
       !motionSVGRef.current ||
-      !tractorRef.current
+      !tractorRef.current ||
+      !eraserPathRef.current
     )
       return;
 
@@ -66,14 +68,19 @@ export default function Project() {
     gsap.set(motionSVGRef.current, { scale: 1, autoAlpha: 1 });
     gsap.set(tractorRef.current, { transformOrigin: "50% 50%" });
     
+    // Set initial stroke-dasharray for reveal effect
+    const pathLength = motionPathRef.current.getTotalLength();
+    gsap.set(motionPathRef.current, {
+      strokeDasharray: pathLength,
+      strokeDashoffset: pathLength, // Start with path hidden
+    });
+    
     // Declare variables before using them
     let rotateTo = gsap.quickTo(tractorRef.current, "rotation"),
       prevDirection = 0;
     
     // WORKING MOTION PATH ANIMATION - White circle follows black path on scroll
-    console.log("Setting up motion path animation...");
-    console.log("MotionPathRef:", motionPathRef.current);
-    console.log("MotionSVGRef:", motionSVGRef.current);
+
     
     // Ensure MotionPathPlugin is loaded
     if (typeof MotionPathPlugin !== 'undefined') {
@@ -82,6 +89,38 @@ export default function Project() {
       console.error("MotionPathPlugin is NOT loaded!");
     }
     
+    // REVEAL ANIMATION - Path reveals as motion SVG moves
+    gsap.to(motionPathRef.current, {
+      strokeDashoffset: 0, // Reveal the path
+      scrollTrigger: {
+        trigger: svgRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 1,
+      },
+      ease: "none",
+    });
+    
+    // WHITE ERASER PATH - Follows behind the motion SVG to hide the revealed path
+    // Offset it slightly behind by using a different progress
+    gsap.to(eraserPathRef.current, {
+      motionPath: {
+        path: motionPathRef.current,
+        align: motionPathRef.current,
+        alignOrigin: [0.5, 0.5],
+        start: 0.05, // Start slightly ahead to hide the beginning
+        end: 1,
+      },
+      scrollTrigger: {
+        trigger: svgRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 1,
+      },
+      ease: "none",
+    });
+    
+    // MOTION SVG ANIMATION
     gsap.to(motionSVGRef.current, {
       motionPath: {
         path: motionPathRef.current,
@@ -299,7 +338,16 @@ export default function Project() {
           id="motionPath"
           className="st0"
           d="M455.395,183.31 C152.773,390.548 92.401,646.162 250.215,727.041 453.479,831.213 835.629,715.412 832.33,924.268 830.006,1071.385 20.339,1040.965 22.58,1206.204 24.517,1348.994 835.125,1320.378 832.275,1445.504 827.175,1669.362 57.235,1623.348 56.673,1760.63"
+        />
 
+        {/* White eraser circle that follows the path to hide it */}
+        <circle
+          ref={eraserPathRef}
+          r="15"
+          fill="white"
+          stroke="white"
+          strokeWidth="30"
+          className="pointer-events-none"
         />
 
         <g ref={motionSVGRef} id="motionSVG" className="pointer-events-none">
