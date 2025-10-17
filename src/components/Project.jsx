@@ -28,7 +28,7 @@ export default function Project() {
       title: "Brand Microsite",
       overview:
         "An immersive, scroll‑driven story for product launches, crafted with GSAP timelines and subtle parallax.",
-      image: "https://picsum.photos/id/1025/800/500",
+      video:"https://nysqpplgplawtciouzwz.supabase.co/storage/v1/object/public/landing-page/profile_demo/profile_demo_website.webm",
       side: "right",
     },
     {
@@ -37,7 +37,8 @@ export default function Project() {
       title: "SaaS Dashboard",
       overview:
         "Realtime analytics dashboard with motion‑enhanced charts, onboarding tours, and delightful empty states.",
-      image: "https://picsum.photos/id/1043/800/500",
+    //   image: "https://picsum.photos/id/1043/800/500",
+      video:'https://www.w3schools.com/html/mov_bbb.mp4',
       side: "left",
     },
     {
@@ -383,7 +384,15 @@ export default function Project() {
             }`}
           >
             <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200">
-              <img src={proj.image} alt={proj.title} className="w-full h-64 md:h-80 object-cover" />
+                {proj.image? (
+              <img src={proj.image} alt={proj.title} className="w-full h-64 md:h-80 object-cover" />): proj.video?
+             ( <video className="w-full h-64 md:h-80 object-cover"
+                src={proj.video} // 🔁 your video link here
+                autoPlay
+                loop
+                muted
+                playsInline
+            />):null}
             </div>
             <div>
               <h3 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-3">{proj.title}</h3>
