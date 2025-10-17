@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom'
 function Navbar() {
   const navItems = ['Project', 'About', 'Team', 'Contact']
   const [showTop, setShowTop] = useState(true);
-``
   const navRef = useRef(null)
   const linksRef = useRef([])
 
@@ -114,9 +113,9 @@ function Navbar() {
   return (
 <header
   ref={navRef}
-  className={`fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
+  className={`navbar fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
     backdrop-blur-md bg-black/70 border-gray-400 flex items-center justify-center 
-    ${showTop ? 'w-full md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-xl'}
+    ${showTop ? 'w-full md:w-[70%] rounded-xl' : 'w-1/2 md:w-[50%] rounded-xl opacity-50'}
   `}
 >
   <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
