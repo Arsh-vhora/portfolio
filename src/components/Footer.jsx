@@ -159,7 +159,7 @@ function Footer() {
               <p>✉️ hello@insansa.com</p>
             </div>
             {/* Social Media Icons */}
-            <div className="flex space-x-4 pt-2">
+            <div className="flex space-x-4 justify-center  md:justify-start pt-2">
               {[
                 { icon: "ri-linkedin-fill", link: "#" },
                 { icon: "ri-twitter-fill", link: "#" },

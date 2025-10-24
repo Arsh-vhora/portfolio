@@ -1,192 +1,83 @@
-import React, { useState, useRef, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Award, Linkedin } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Ronak from "../assets/Ronak.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const teamMembers = [
   {
-    id: 1,
-    name: "Ronak Patel",
-    role: "Full Stack Developer",
-    specialty: "Backend Developer",
-    image: Ronak,
-    linkedin: "https://www.linkedin.com/in/patel-ronak27/",
-  },
-  {
-    id: 2,
-    name: "Ash Ghaemi",
-    role: "Growth Marketing Lead",
-    specialty: "ex-Investor",
-    image: 'https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764',
-    linkedin: "https://www.linkedin.com/in/ash-ghaemi/",
-  },
-  {
-    id: 3,
-    name: "Jacob Van",
-    role: "Growth Marketing",
-    specialty: "Creator (Youtuber)",
-    image: "https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764",
-    linkedin: "https://www.linkedin.com/in/jacob-van/",
-  },
-  {
-    id: 4,
-    name: "Baljit Singh",
-    role: "Software Engineer",
-    specialty: "Backend Developer",
-    image: Ronak,
-    linkedin: "https://www.linkedin.com/in/stas-khorunzhyi/",
-  },
-  {
-    id: 5,
-    name: "Sarah Chen",
+    name: "Aarav Mehta",
     role: "Product Designer",
-    specialty: "UX/UI Expert",
-    image: "https://plus.unsplash.com/premium_photo-1760428410219-8b764bb4562f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764",
-    linkedin: "https://www.linkedin.com/in/sarah-chen/",
+    image: "https://www.svgrepo.com/show/506667/person.svg",
+  },
+  {
+    name: "Sanya Kapoor",
+    role: "Frontend Developer",
+    image: "https://www.svgrepo.com/show/506667/person.svg",
+  },
+  {
+    name: "Rohan Patel",
+    role: "Backend Engineer",
+    image: "https://www.svgrepo.com/show/506667/person.svg",
+  },
+  {
+    name: "Neha Sharma",
+    role: "Project Manager",
+    image: "https://www.svgrepo.com/show/506667/person.svg",
   },
 ];
 
-export default function TeamCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCards, setVisibleCards] = useState([0, 1, 2, 3, 4]);
-  const carouselRef = useRef(null);
-
-  // Visible card update
-  const updateVisibleCards = (index) => {
-    const visible = [];
-    for (let i = 0; i < 5; i++) {
-      visible.push((index + i) % teamMembers.length);
-    }
-    setVisibleCards(visible);
-  };
-
-  const handleNext = () => {
-    const newIndex = (currentIndex + 1) % teamMembers.length;
-    setCurrentIndex(newIndex);
-    updateVisibleCards(newIndex);
-    gsap.fromTo(
-      ".team-card",
-      { x: 60, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
-    );
-  };
-
-  const handlePrev = () => {
-    const newIndex =
-      (currentIndex - 1 + teamMembers.length) % teamMembers.length;
-    setCurrentIndex(newIndex);
-    updateVisibleCards(newIndex);
-    gsap.fromTo(
-      ".team-card",
-      { x: -60, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
-    );
-  };
+export default function Team() {
+  const cardsRef = useRef([]);
 
   useEffect(() => {
-    updateVisibleCards(0);
-
-    gsap.fromTo(
-      ".team-section",
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".team-section",
-          start: "top 85%",
-        },
-      }
-    );
+    cardsRef.current.forEach((card, i) => {
+      const direction = i % 2 === 0 ? -100 : 100; // alternate left/right
+      gsap.fromTo(
+        card,
+        { x: direction, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
   }, []);
 
   return (
-    <section className="team-section relative min-h-screen flex items-center justify-center px-12 py-20">
-      {/* Left Navigation */}
-      <div className="absolute left-22 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-20">
-        <button
-          onClick={handlePrev}
-          className="bg-white border border-gray-200 rounded-xl p-3 hover:bg-blue-50 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-110"
-        >
-          <ChevronLeft className="w-6 h-6 text-blue-800" />
-        </button>
-        <button
-          onClick={handleNext}
-          className="bg-white border border-gray-200 rounded-xl p-3 hover:bg-blue-50 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-110"
-        >
-          <ChevronRight className="w-6 h-6 text-blue-800" />
-        </button>
+    <section className="bg-gray-50 py-20 px-32 mt-12">
+      <div className="max-w-6xl mx-auto text-center mb-12">
+        <h2 className="text-4xl font-bold text-gray-800 mb-4">Meet Our Team</h2>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          A passionate group of professionals dedicated to creating amazing digital experiences.
+        </p>
       </div>
 
-      {/* Carousel */}
-      <div className="max-w-6xl w-full">
-        <h2 className="text-center text-4xl md:text-5xl font-bold text-blue-900 mb-12">
-          Meet Our Team
-        </h2>
-
-        <div className="relative overflow-hidden">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        {teamMembers.map((member, i) => (
           <div
-            ref={carouselRef}
-            className="flex gap-6 transition-transform duration-500 ease-out justify-center"
+            key={i}
+            ref={(el) => (cardsRef.current[i] = el)}
+            className="bg-white shadow-lg rounded-2xl overflow-hidden transform transition-transform hover:-translate-y-2 hover:shadow-xl"
           >
-            {visibleCards.map((memberIndex, idx) => {
-              const member = teamMembers[memberIndex];
-              const isCenter = idx === 2;
-
-              return (
-                <div
-                  key={`${member.id}-${idx}`}
-                  className={`team-card flex-shrink-0 transition-all duration-500 mb-4 ${
-                    isCenter ? "scale-100 opacity-100" : "scale-90 opacity-60"
-                  }`}
-                  style={{ width: "260px" }}
-                >
-                  <div className="relative bg-white border border-gray-200 rounded-2xl shadow-xl h-96 flex flex-col items-center justify-between transition-transform duration-300 hover:scale-[1.03]">
-                    {/* Avatar */}
-                    <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-gray-200 shadow-md">
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-
-                    {/* Info */}
-                    <div className="relative z-10 text-center pb-4">
-                      <div className="flex items-center justify-center gap-3 mb-2">
-                        
-                      </div>
-                      <h3 className="text-gray-800 font-semibold text-lg">
-                        {member.role}
-                      </h3>
-                      <p className="text-blue-800 font-bold text-2xl">
-                        {member.name}
-                      </p>
-                      
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Progress Dots */}
-        <div className="flex justify-center gap-2 mt-10">
-          {teamMembers.map((_, index) => (
-            <div
-              key={index}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                index === currentIndex ? "w-16 bg-blue-600" : "w-8 bg-gray-300"
-              }`}
+            <img
+              src={member.image}
+              alt={member.name}
+              className="w-full h-64 object-cover"
             />
-          ))}
-        </div>
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-800">{member.name}</h3>
+              <p className="text-indigo-600 mt-2 font-medium">{member.role}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

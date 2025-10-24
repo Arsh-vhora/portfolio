@@ -3,7 +3,7 @@ import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
 import WorkExperiance from './WorkExperiance'
-import Team from '../components/Team'
+// import Team from '../components/Team'
 import FaqComponent from "../components/FaqComponent"
 import Animation from './Animatins'
  
@@ -23,13 +23,13 @@ export default function Landing() {
     </div>
    
    <Hero/>
-   <Animation/>
   <WorkExperiance />
    <TrustedBy/>
    <Project/>
-    <Team/>
+   <Animation/>
+    {/* <Team/> */}
    
-   <FaqComponent/>
+   {/* <FaqComponent/> */}
  
    
     </ div>

@@ -89,7 +89,7 @@ export default function FaqComponent() {
       className="relative px-6 md:px-24 lg:px-48 py-16 bg-gradient-to-b from-blue-50 to-white overflow-hidden"
     >
       <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-blue-900">
-        Got Questions? We’ve Got Answers.
+        Got Questions? We've Got Answers.
       </h2>
 
       <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">

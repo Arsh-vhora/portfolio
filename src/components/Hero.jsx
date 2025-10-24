@@ -78,9 +78,12 @@ export default function Hero() {
    
  
   return (
-    <div className='flex flex-col h-screen'>
+    <div className='flex flex-col h-screen' 
+      style={{ fontFamily: "Roboto, sans-serif" }}
+
+    >
  
-      <section ref={containerRef} className="relative overflow-hidden flex flex-col h-full translate-y-12  items-center justify-center text-center px-42">
+      <section ref={containerRef} className="relative overflow-hidden flex flex-col h-full translate-y-12  items-center justify-center text-center px-2 md:px-42">
       {/* highlight element (follows cursor) */}
       <div
         ref={highlightRef}
@@ -89,7 +92,7 @@ export default function Hero() {
         style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }}
       />
       {/* Heading */}
-      <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6">
+      <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6 ">
         Building next Generation Projects with AI powering <span className="text-blue-600">Insansa Tech</span>
       </h1>
  
