@@ -37,20 +37,20 @@ function Footer() {
       })
 
       // Animate footer background
-      tl.from(footerRef.current, {
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out"
-      })
+      // tl.from(footerRef.current, {
+      //   opacity: 1,
+      //   duration: 1,
+      //   ease: "power3.out"
+      // })
 
       // Animate links with stagger
       tl.from(linksRef.current, {
         opacity: 0,
         y: 20,
-        // stagger: 0.1,
+        stagger: 0.1,
         duration: 0.6,
         ease: "back.out(1.7)"
-      }, "-=0.5")
+      },)
 
       // Animate social icons with bounce
       tl.from(socialIconsRef.current, {
@@ -154,9 +154,9 @@ function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-200">Contact Us</h3>
             <div className="space-y-2 text-gray-400 text-sm">
-              <p>📍 123 Business Street</p>
-              <p>📱 +1 234 567 890</p>
-              <p>✉️ hello@insansa.com</p>
+              <p>B 321, Monalisa Business center, Manjalpur Vadodara, 390011</p>
+              <p> +91 9819 847 308</p>
+              <p>divyendra.purohit@insansa.com</p>
             </div>
             {/* Social Media Icons */}
             <div className="flex space-x-4 justify-center  md:justify-start pt-2">

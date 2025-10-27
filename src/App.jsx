@@ -8,7 +8,8 @@ import Service from "./pages/Service";
 import Carrer from "./pages/Carrer";
 import Contact from "./pages/Contact";
 import Home from "./components/Home";
-import Team from "./components/Team";
+import Team from "./pages/Team";
+
 
 function App() {
   return (
@@ -21,7 +22,7 @@ function App() {
           <Route path="/project" element={<Project />}></Route>
           <Route path="/services" element={<Service />}></Route>
           <Route path="/carrer" element={<Carrer />}></Route>
-          <Route path="/contact-us" element={<Contact />}></Route>
+          <Route path="/contact" element={<Contact />}></Route>
           <Route path="/team"  element={<Team/>}/>
         </Route>
       </Routes>

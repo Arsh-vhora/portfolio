@@ -92,7 +92,7 @@ export default function Hero() {
         style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }}
       />
       {/* Heading */}
-      <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6 ">
+      <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6 md:px-24">
         Building next Generation Projects with AI powering <span className="text-blue-600">Insansa Tech</span>
       </h1>
  
@@ -108,14 +108,44 @@ export default function Hero() {
          
           </button> */}
  
-        <button className="explr px-6 py-3 rounded-full border-2 border-blue-300 text-gray-700 font-semibold text-lg hover:bg-gray-100 transition-all duration-300">
+        {/* <button className="explr px-6 py-3 rounded-full border-2 border-blue-300 text-gray-700 font-semibold text-lg hover:bg-gray-100 transition-all duration-300">
           Explore More        
-        </button>
+        </button> */}
+      <button href="#" className="button" style={{'--clr': '#757070'}}>
+        <span className="button__icon-wrapper">
+          <svg
+            viewBox="0 0 14 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="button__icon-svg"
+            width="10"
+          >
+            <path
+              d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+              fill="currentColor"
+            ></path>
+          </svg>
+
+          <svg
+            viewBox="0 0 14 15"
+            fill="none"
+            width="10"
+            xmlns="http://www.w3.org/2000/svg"
+            className="button__icon-svg button__icon-svg--copy"
+          >
+            <path
+              d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </span>
+        Explore All
+      </button>
+
       </div>
  
- 
-     
     </section>
+    
     <div className='mt-auto'>
  
          {/* <TrustedBy/> */}

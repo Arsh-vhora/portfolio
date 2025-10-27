@@ -1,10 +1,264 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 
-const Contact = () => {
+
+gsap.registerPlugin(ScrollTrigger);
+
+const contactInfo = [
+
+  {
+    icon: MapPin,
+    title: "Visit Us",
+    details: "123 Business Park, Mumbai, India",
+    link: "#",
+  },
+];
+
+export default function Contact() {
+  const headerRef = useRef(null);
+  const formRef = useRef(null);
+  const cardsRef = useRef([]);
+  const inputRefs = useRef([]);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  useEffect(() => {
+    // Header animation
+    gsap.fromTo(
+      headerRef.current,
+      { y: -50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+    );
+
+    // Form container animation
+    gsap.fromTo(
+      formRef.current,
+      { x: -100, opacity: 0 },
+      { x: 0, opacity: 1, duration: 1, delay: 0.3, ease: "power3.out" }
+    );
+
+    // Form inputs stagger animation
+    gsap.fromTo(
+      inputRefs.current,
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        delay: 0.6,
+        ease: "power3.out",
+      }
+    );
+
+    // Contact cards animation with ScrollTrigger
+    cardsRef.current.forEach((card, i) => {
+      gsap.fromTo(
+        card,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          delay: 0.5 + i * 0.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+  }, []);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    alert("Message sent successfully!");
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  };
+
+  const containerStyle = {
+  width: "100%",
+  height: "400px",
+  borderRadius: "12px",
+};
+
+const location = {
+  lat: 28.6139, // Example: Delhi latitude
+  lng: 77.2090, // Example: Delhi longitude
+};
+
+
   return (
-    <div>
-    </div>
-  )
-}
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 pt-24">
+      {/* Hero Section */}
+      <section className="py-16 px-8 md:px-16 lg:px-32">
+        <div ref={headerRef} className="max-w-6xl mx-auto opacity-0">
+          <div className="flex gap-8 items-start mb-12">
+            {/* Vertical Line Decoration */}
+                      <div className="hidden md:block relative">
+            <div className="w-1 h-32 bg-gradient-to-b from-gray-600 to-gray-600 rounded-full"></div>
+            <div className="w-3 h-3 bg-gray-600 rounded-full absolute -left-1 top-0"></div>
+            <div className="w-3 h-3 bg-gray-600 rounded-full absolute -left-1 bottom-0"></div>
+          </div>
 
-export default Contact
+            {/* Content */}
+            <div className="flex-1">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-6">
+                Let's Start a <span className="text-black ">Conversation</span>
+              </h1>
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-3xl">
+                Have a project in mind? Want to collaborate? Or just want to say hello? 
+                We'd love to hear from you. Drop us a message and we'll get back to you as soon as possible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="pb-20 px-8 md:px-16 lg:px-32">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
+            {/* Contact Form */}
+            <div ref={formRef} className="bg-white rounded-3xl shadow-2xl p-8 md:p-10 lg:p-12 opacity-0">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Send us a Message</h2>
+              <div className="space-y-6">
+                <div ref={(el) => (inputRefs.current[0] = el)} className="opacity-0">
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    placeholder="John Doe"
+                  />
+                </div>
+
+                <div ref={(el) => (inputRefs.current[1] = el)} className="opacity-0">
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    placeholder="john@example.com"
+                  />
+                </div>
+
+                <div ref={(el) => (inputRefs.current[2] = el)} className="opacity-0">
+                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                    Subject
+                  </label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    placeholder="How can we help?"
+                  />
+                </div>
+
+                <div ref={(el) => (inputRefs.current[3] = el)} className="opacity-0">
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows="5"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none resize-none"
+                    placeholder="Tell us about your project..."
+                  ></textarea>
+                </div>
+
+                <div ref={(el) => (inputRefs.current[4] = el)} className="opacity-0">
+                  <button
+                    onClick={handleSubmit}
+                    className="w-full bg-gray-200 text-black py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+                  >
+                    <Send size={20} />
+                    Send Message
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Contact Info Cards */}
+            <div className="space-y-6">
+              <div className="mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Get in Touch</h2>
+                <p className="text-gray-600 text-base md:text-lg">
+                  Choose your preferred way to reach us. We're here to help and answer any questions you might have.
+                </p>
+              </div>
+
+              {contactInfo.map((info, i) => {
+                const Icon = info.icon;
+                return (
+                  <div
+                    key={i}
+                    ref={(el) => (cardsRef.current[i] = el)}
+                    className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 opacity-0"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className=" p-3 rounded-xl flex-shrink-0">
+                        <Icon className="text-white" size={24} />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-2">{info.title}</h3>
+                        <a
+                          href={info.link}
+                          className="text-gray-600 hover:text-indigo-600 transition-colors text-sm md:text-base break-words"
+                        >
+                          {info.details}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Map Placeholder */}
+              <div 
+                ref={(el) => (cardsRef.current[3] = el)}
+                className="bg-white rounded-2xl shadow-lg p-4 overflow-hidden opacity-0"
+              >
+                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 h-64 rounded-xl flex items-center justify-center">
+                  <MapPin className="text-indigo-600" size={48} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

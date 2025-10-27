@@ -32,7 +32,7 @@ export default function Animation() {
   }, []);
 
   return (
-    <div className="flex flex-col bg-white">
+    <div className="flex flex-col bg-white mb-12">
     
       {/* Animated Headline */}
       <div
@@ -43,22 +43,22 @@ export default function Animation() {
           ref={titleRef}
           className="uppercase text-[12vw] md:text-[10vw] px-[5vw] font-extrabold whitespace-nowrap text-gray-900"
         >
-          Our Expertise
+          Our Projects
         </h2>
       </div>
 
    
       {/* Portfolio Showcase */}
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white px-6 py-20">
-        <div className="max-w-6xl w-full space-y-12">
-          <div className="text-center space-y-4">
-            <h3 className="text-4xl font-bold text-gray-900">Recent Projects</h3>
+      <div className="min-h-screen flex flex-col items-center justify-center px-6 ">
+        <div className="max-w-6xl space-y-8 w-full ">
+          <div className="text-center ">
+            {/* <h3 className="text-4xl font-bold text-gray-900">Recent Projects</h3> */}
             <p className="text-gray-600 max-w-2xl mx-auto">
               Showcasing our commitment to quality and innovation
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 title: "E-Commerce Platform",
@@ -104,11 +104,6 @@ export default function Animation() {
         </div>
       </div>
 
-
-      {/* CTA Section */}
-     
- <div className="min-h-[500px] flex items-center justify-center bg-[#f6f7fa]">
-      <BackgroundGradientAnimation />
-    </div>    </div>
+         </div>
   );
 }

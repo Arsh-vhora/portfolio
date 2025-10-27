@@ -29,7 +29,7 @@ export default function Project() {
     },
     {
       title: "Client Reports",
-      image: "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1174",
+      image: "https://www.findhackers.co/analytics_dashboard.png",
       description:
         "Deliver comprehensive, data-driven reports to your clients in just a few clicks.",
       buttonText: "View Reports",
@@ -120,7 +120,7 @@ useEffect(() => {
   }, [activeIndex]);
 
   return (
-    <section className="min-h-screen w-full flex justify-center items-center bg-gray-200 mt-8 px-4" >
+    <section className="min-h-screen w-full flex justify-center items-center bg-gray-200 mt-8 px-4 " >
   <div className="w-full md:w-[85%] h-auto md:h-[80%] bg-white rounded-2xl shadow-lg p-6 md:p-10 ">
     
     {/* Top navigation */}
@@ -152,7 +152,7 @@ useEffect(() => {
         <img
           src={tabs[activeIndex].image}
           alt={tabs[activeIndex].title}
-          className="w-full max-w-sm md:max-w-xl rounded-xl shadow-md transition-all duration-500"
+          className="w-full max-h-sm  max-w-sm md:max-w-xl rounded-xl shadow-md transition-all duration-500"
         />
       </div>
 
@@ -169,8 +169,8 @@ useEffect(() => {
       </div>
     </div>
   <div className="flex mt-12 relative" ref={mainBox} >
-   <div className=" h-20 w-20 bg-red-400" ref={box1} ></div>
-    <div className="absolute h-20 w-20 bg-amber-200" ref={box2}  ></div>    
+   <div className=" h-10 w-10 bg-red-400 rounded" ref={box1} ></div>
+    <div className="absolute h-10 w-10 bg-amber-200 rounded" ref={box2}  ></div>    
   </div>
   </div>
 </section>
