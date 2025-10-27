@@ -85,12 +85,7 @@ export default function Hero() {
  
       <section ref={containerRef} className="relative overflow-hidden flex flex-col h-full translate-y-12  items-center justify-center text-center px-2 md:px-42">
       {/* highlight element (follows cursor) */}
-      <div
-        ref={highlightRef}
-        aria-hidden
-        className="pointer-events-none absolute w-44 h-44 rounded-full bg-gradient-to-br from-blue-300/30 to-purple-400/25 blur-xl"
-        style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }}
-      />
+
       {/* Heading */}
       <h1 className="text1 text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6 md:px-24">
         Building next Generation Projects with AI powering <span className="text-blue-600">Insansa Tech</span>
