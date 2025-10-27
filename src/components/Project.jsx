@@ -120,7 +120,7 @@ useEffect(() => {
   }, [activeIndex]);
 
   return (
-    <section className="min-h-screen w-full flex justify-center items-center bg-gray-200 mt-8 px-4 " >
+    <section id="project" className="min-h-screen w-full flex justify-center items-center bg-gray-200 mt-8 px-4 " >
   <div className="w-full md:w-[85%] h-auto md:h-[80%] bg-white rounded-2xl shadow-lg p-6 md:p-10 ">
     
     {/* Top navigation */}
