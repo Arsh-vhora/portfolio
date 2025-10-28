@@ -88,8 +88,8 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted:", formData);
-    alert("Message sent successfully!");
     setFormData({ name: "", email: "", subject: "", message: "" });
+    console.log("form submitted");
   };
 
   const containerStyle = {
@@ -140,7 +140,8 @@ const location = {
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Send us a Message</h2>
               <div className="space-y-6">
                 <div ref={(el) => (inputRefs.current[0] = el)} className="opacity-0">
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  {/* use seprate Input component instade of this one */}
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2 after:content-['*'] after:ml-1 after:text-red-500">
                     Your Name
                   </label>
                   <input
@@ -149,13 +150,13 @@ const location = {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="John Doe"
                   />
                 </div>
 
                 <div ref={(el) => (inputRefs.current[1] = el)} className="opacity-0">
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2 after:content-['*'] after:ml-1 after:text-red-500">
                     Email Address
                   </label>
                   <input
@@ -164,13 +165,16 @@ const location = {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    className="w-full border shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none
+                      invalid:ring-red-500 invalid:shadow-none
+                      
+                    "
                     placeholder="john@example.com"
                   />
                 </div>
 
                 <div ref={(el) => (inputRefs.current[2] = el)} className="opacity-0">
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2 after:content-['*'] after:ml-1 after:text-red-500">
                     Subject
                   </label>
                   <input
@@ -179,13 +183,13 @@ const location = {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none"
+                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="How can we help?"
                   />
                 </div>
 
                 <div ref={(el) => (inputRefs.current[3] = el)} className="opacity-0">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2 after:content-['*'] after:ml-1 after:text-red-500">
                     Message
                   </label>
                   <textarea
@@ -194,7 +198,7 @@ const location = {
                     value={formData.message}
                     onChange={handleChange}
                     rows="5"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none resize-none"
+                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="Tell us about your project..."
                   ></textarea>
                 </div>
@@ -202,9 +206,12 @@ const location = {
                 <div ref={(el) => (inputRefs.current[4] = el)} className="opacity-0">
                   <button
                     onClick={handleSubmit}
-                    className="w-full bg-gray-200 text-black py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+                    className="w-full bg-black hover:bg-neutral-900 hover:-translate-y-0.5 active:scale-98 
+                    after:content-[''] after:w-1/2 after:h-[400px] after:absolute
+                    after:bg-white/20 relative overflow-hidden after:-left-20 after:-top-20
+                    after:rotate-10 hover:after:translate-x-[200%] after:-translate-x-20 after:backdrop:blur-[0.5px] after:transition-all after:duration-800
+                    text-white py-2 px-4  rounded-md  font-semibold  gap-2 hover:shadow-lg transition-all  duration-150 cursor-pointer"
                   >
-                    <Send size={20} />
                     Send Message
                   </button>
                 </div>

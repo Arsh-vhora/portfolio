@@ -98,16 +98,16 @@ export default function Hero() {
         className="relative overflow-hidden flex flex-col h-full items-center justify-center text-center px-4"
       >
         {/* Heading */}
-        <h1 className="text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-4 md:px-24">
+        <h1 className="text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-4 md:px-24 selection:bg-black selection:text-white">
           <span ref={text1Ref}>Building next Generation Projects</span>
           <br />
           <span ref={text2Ref}>
-            with AI powering <span className="text-blue-600">Insansa Tech</span>
+            with <span className="inline-block relative z-10 text-white after:content-[''] after:-z-10 after:absolute after:inset-0 after:w-full after:h-full after:bg-blue-400 after:-skew-10">AI</span> powering <span className=" ">Insansa Tech</span>
           </span>
         </h1>
 
         {/* Paragraph */}
-        <p className="text2 text-gray-600 max-w-2xl mb-8 text-lg md:text-xl">
+        <p className="text2 text-gray-600 max-w-2xl mb-8 text-lg md:text-xl selection:bg-black selection:text-white">
           Empowering innovation with modern technology solutions — we build products that transform
           ideas into impactful digital experiences.
         </p>
@@ -115,8 +115,10 @@ export default function Hero() {
         {/* Button (keep styling exactly as you have it) */}
         <button
           href="#"
-          className="explr button "
-          style={{ "--clr": "#757070",}}
+          className="explr button 
+        
+          "
+          style={{ "--clr": "#1f1d1d",}}
 
         >
           
