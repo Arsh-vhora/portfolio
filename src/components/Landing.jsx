@@ -7,7 +7,6 @@ import WorkExperiance from './WorkExperiance'
 import Animation from './Animatins'
 import FaqSection from "../components/FaqSection"
 import { BackgroundGradientAnimation } from './BackgroundGradientAnimation'
-import TextAnimation from "../components/TextAnimations"
  
 export default function Landing() {
   return (
@@ -34,7 +33,6 @@ export default function Landing() {
     
   <BackgroundGradientAnimation />
    </div>
-   <TextAnimation/>
 
     {/* <Team/> */}
    
