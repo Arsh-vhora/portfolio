@@ -15,7 +15,7 @@ const teamMembers = [
   {
     name: "Sanya Kapoor",
     role: "Frontend Developer",
-    image: "../assets/Ronak.jpg",
+    image: Ronak,
     github: "https://github.com/harshvaidya04",
     linkedin: "#",
   },
@@ -118,13 +118,16 @@ export default function Team() {
   }, []);
 
   return (
-    <div id="team" className="min-h-screen bg-gradient-to-b from-blue-50 to-white pt-20 pb-24">
+    <div id="team" className="min-h-screen bg-gradient-to-b from-blue-50 to-white pt-20 pb-24 pt-32">
       <section className="max-w-6xl mx-auto px-6 md:px-12 lg:px-20">
         <div ref={headerRef} className="mb-12 opacity-0">
           <div className="flex items-start gap-8">
             <div ref={lineRef} className="hidden md:flex flex-col items-center">
-              <div className="w-1 h-28 bg-gradient-to-b from-blue-400 to-indigo-600 rounded-full" />
-            </div>
+<div className="hidden md:block relative">
+            <div className="w-1 h-32 bg-gradient-to-b from-gray-600 to-gray-600 rounded-full"></div>
+            <div className="w-3 h-3 bg-gray-600 rounded-full absolute -left-1 top-0"></div>
+            <div className="w-3 h-3 bg-gray-600 rounded-full absolute -left-1 bottom-0"></div>
+          </div>            </div>
             <div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-3">Meet Our <span className="text-blue-600">Team</span></h2>
               <p className="text-gray-600 max-w-3xl">Talented individuals who bring diverse skills and a shared passion to build great products. We collaborate closely and move fast to deliver impact.</p>

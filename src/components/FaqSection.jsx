@@ -9,7 +9,7 @@ import { faqs } from "./faqData.jsx";
 
 export default function FaqSection() {
   return (
-    <div className="flex flex-col shadow-xl bg-gray-200" id="faq">
+    <div className="flex flex-col shadow-xl bg-blue-400/20" id="faq">
       {/* Scoped styles added to this component only to provide a smooth open/close */}
       <style>{`
         /* base for content */
@@ -52,7 +52,7 @@ export default function FaqSection() {
               <AccordionItem
                 value={`item-${index}`}
                 key={index}
-                className=" rounded-lg shadow-sm  hover:border-blue-400 backdrop-blur-xl overflow-hidden [&[data-state=open]]:border-blue-400  [&[data-state=open]]:bg-blue-400/20  transition-all ease-out duration-400"
+                className="rounded-lg shadow-sm border hover:border-blue-400 backdrop-blur-xl overflow-hidden [&[data-state=open]]:border-blue-400  [&[data-state=open]]:bg-blue-400/20  transition-all ease-out duration-400"
               >
                 <AccordionTrigger className="px-6 py-4 text-left text-base lg:text-lg font-medium flex justify-between items-center">
                   <span>{faq.question}</span>

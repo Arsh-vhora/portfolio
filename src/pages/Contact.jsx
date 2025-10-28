@@ -11,7 +11,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    details: "123 Business Park, Mumbai, India",
+    details: "B-216, Monalisa Business Center, Vadodara, India",
     link: "#",
   },
 ];
@@ -230,7 +230,7 @@ const location = {
                   >
                     <div className="flex items-start gap-4">
                       <div className=" p-3 rounded-xl flex-shrink-0">
-                        <Icon className="text-white" size={24} />
+                        <Icon className="text-black" size={24} />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-2">{info.title}</h3>
@@ -249,10 +249,12 @@ const location = {
               {/* Map Placeholder */}
               <div 
                 ref={(el) => (cardsRef.current[3] = el)}
-                className="bg-white rounded-2xl shadow-lg p-4 overflow-hidden opacity-0"
+                className="bg-white rounded-2xl shadow-2xl p-4 overflow-hidden opacity-0"
               >
-                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 h-64 rounded-xl flex items-center justify-center">
-                  <MapPin className="text-indigo-600" size={48} />
+                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 h-110 rounded-xl flex items-center justify-center">
+                  {/* <MapPin className="text-indigo-600" size={48} /> */}
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.927694499485!2d73.18776397460692!3d22.280728643605915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5a60a1edc93%3A0x201f8987a307459d!2sMonalisa%20Business%20Center!5e0!3m2!1sen!2sin!4v1761558821820!5m2!1sen!2sin" width="600" height="440" style={{border:0}} allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
                 </div>
               </div>
             </div>
