@@ -206,7 +206,7 @@ const location = {
                 <div ref={(el) => (inputRefs.current[4] = el)} className="opacity-0">
                   <button
                     onClick={handleSubmit}
-                    className="w-full bg-black hover:bg-neutral-900 hover:-translate-y-0.5 active:scale-98 
+                    className="w-full bg-black hover:bg-neutral-900 hover:translate-y-0.5 active:scale-98 
                     after:content-[''] after:w-1/2 after:h-[400px] after:absolute
                     after:bg-white/20 relative overflow-hidden after:-left-20 after:-top-20
                     after:rotate-10 hover:after:translate-x-[200%] after:-translate-x-20 after:backdrop:blur-[0.5px] after:transition-all after:duration-800
