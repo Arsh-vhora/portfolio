@@ -29,7 +29,7 @@ export default function Landing() {
    <Project/>
    <Animation/>
    <FaqSection/>
-   <div className='my-12'>
+   <div className='my-12 px-2 md:px-0'>
     
   <BackgroundGradientAnimation />
    </div>

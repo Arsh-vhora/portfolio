@@ -118,7 +118,7 @@ export default function Hero() {
           className="explr button 
         
           "
-          style={{ "--clr": "#1f1d1d",}}
+          style={{ "--clr": "#4a4949",}}
 
         >
           

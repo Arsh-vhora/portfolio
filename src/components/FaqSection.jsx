@@ -9,7 +9,7 @@ import { faqs } from "./faqData.jsx";
 
 export default function FaqSection() {
   return (
-    <div className="flex flex-col shadow-xl bg-blue-400/20" id="faq">
+    <div className="flex flex-col shadow-xl bg-blue-400/20 py-8 md:py-0" id="faq">
       {/* Scoped styles added to this component only to provide a smooth open/close */}
       <style>{`
         /* base for content */

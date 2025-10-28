@@ -90,7 +90,7 @@ useEffect(() => {
     
     if(intervalRef.current){
       clearInterval(intervalRef.current);
-      console.log(intervalRef.current,index);
+      // console.log(intervalRef.current,index);
       // i have to start new interval here
       setActiveIndex(index);
     }
@@ -120,7 +120,7 @@ useEffect(() => {
   }, [activeIndex]);
 
   return (
-    <section id="project" className="min-h-screen w-full flex justify-center items-center bg-gray-200 mt-8 px-4 " >
+    <section id="project" className="min-h-[600px] flex justify-center items-center bg-gray-200 mt-8 px-4 " >
   <div className="w-full md:w-[85%] h-auto md:h-[80%] bg-white rounded-2xl shadow-lg p-6 md:p-10 ">
     
     {/* Top navigation */}
@@ -168,10 +168,11 @@ useEffect(() => {
         </button>
       </div>
     </div>
-  <div className="flex mt-12 relative" ref={mainBox} >
+    {/* due to this entire div is misbehaving */}
+  {/* <div className="flex mt-12 relative w-1/2" ref={mainBox} >
    <div className=" h-10 w-10 bg-red-400 rounded" ref={box1} ></div>
     <div className="absolute h-10 w-10 bg-amber-200 rounded" ref={box2}  ></div>    
-  </div>
+  </div> */}
   </div>
 </section>
 

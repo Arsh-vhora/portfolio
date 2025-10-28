@@ -6,7 +6,6 @@ import Project from "./components/Project";
 import Service from "./pages/Service";
 import Carrer from "./pages/Carrer";
 import Contact from "./pages/Contact";
-import Home from "./components/Home";
 import Team from "./pages/Team";
 import About from "./pages/About"
 
@@ -16,7 +15,6 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Landing />} />
-          <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />}></Route>
           <Route path="/project" element={<Project />}></Route>
           <Route path="/services" element={<Service />}></Route>
