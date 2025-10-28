@@ -134,7 +134,7 @@ const WorkExperiance = () => {
     <section
       id="services"
       ref={containerRef}
-      className="relative w-full py-20 overflow-hidden perspective-1000"
+      className="relative w-full py-20 overflow-hidden perspective-1000 px-4 md:px-2"
       aria-label="Work & About section"
     >
       {/* Background gradient with overlay effects */}
@@ -143,7 +143,7 @@ const WorkExperiance = () => {
       {/* <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(139,92,246,0.25),transparent_60%)]" /> */}
       <div id="about" className="sr-only" />
 
-      <div className="relative max-w-6xl mx-auto px-6 z-10">
+      <div className="relative max-w-7xl mx-auto  z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           {/* Left column - heading + paragraphs */}
           <div className="text-left">

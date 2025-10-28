@@ -3,9 +3,10 @@ import Hero from "./Hero"
 import Project from "./Project"
 import TrustedBy from "./TrustedBy"
 import WorkExperiance from './WorkExperiance'
-import Team from '../components/Team'
-import FaqComponent from "../components/FaqComponent"
+// import Team from '../components/Team'
 import Animation from './Animatins'
+import FaqSection from "../components/FaqSection"
+import { BackgroundGradientAnimation } from './BackgroundGradientAnimation'
  
 export default function Landing() {
   return (
@@ -23,13 +24,18 @@ export default function Landing() {
     </div>
    
    <Hero/>
-   <Animation/>
   <WorkExperiance />
    <TrustedBy/>
    <Project/>
-    <Team/>
+   <Animation/>
+   <FaqSection/>
+   <div className='my-12'>
+    
+  <BackgroundGradientAnimation />
+   </div>
+
+    {/* <Team/> */}
    
-   <FaqComponent/>
  
    
     </ div>

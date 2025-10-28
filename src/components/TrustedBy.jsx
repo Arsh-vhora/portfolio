@@ -1,9 +1,9 @@
 import Marquee from "react-fast-marquee"
 export default function TrustedBy() {
   return (
-    <div className='h-30 p-2  '>
+    <div className='h-30 p-2'>
         <p className='text-md font-semibold font-sans text-center uppercase text-gray-600'>Trusted By 10+ Companies</p>
-        <div className='h-12 flex justify-center items-center mt-12 relative overflow-hidden mx-32'>
+        <div className='h-12 flex justify-center items-center mt-12 relative overflow-hidden mx-0 md:mx-32'>
         {/* Left fade */}
         <div className="absolute left-0 top-0 h-full w-32 bg-gradient-to-r from-white to-transparent pointer-events-none z-10" />
         {/* Right fade */}
@@ -12,7 +12,7 @@ export default function TrustedBy() {
           <Marquee 
           pauseOnHover={true}
           gradient={false}
-          speed={50}
+          speed={90}
           >
             <div className='flex gap-4 content-center'>
               <img  src="https://cdn.prod.website-files.com/6598f4892384e3889d845a2d/6614c57a268f59685bcc80a3_lapakgaming.webp"  className='filter grayscale md:h-24 h-12'  alt="" />
