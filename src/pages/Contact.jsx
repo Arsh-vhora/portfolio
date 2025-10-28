@@ -107,7 +107,7 @@ const location = {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 pt-24">
       {/* Hero Section */}
-      <section className="py-16 px-8 md:px-16 lg:px-32">
+      <section className="py-12 px-4 md:px-12 lg:px-32">
         <div ref={headerRef} className="max-w-6xl mx-auto opacity-0">
           <div className="flex gap-8 items-start mb-12">
             {/* Vertical Line Decoration */}
@@ -132,12 +132,12 @@ const location = {
       </section>
 
       {/* Contact Section */}
-      <section className="pb-20 px-8 md:px-16 lg:px-32">
+      <section className="pb-16 px-4 md:px-12 lg:px-32">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
             {/* Contact Form */}
             <div ref={formRef} className="bg-white rounded-3xl shadow-2xl p-8 md:p-10 lg:p-12 opacity-0">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Send us a Message</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6 md:mb-8">Send us a Message</h2>
               <div className="space-y-6">
                 <div ref={(el) => (inputRefs.current[0] = el)} className="opacity-0">
                   {/* use seprate Input component instade of this one */}
@@ -258,10 +258,18 @@ const location = {
                 ref={(el) => (cardsRef.current[3] = el)}
                 className="bg-white rounded-2xl shadow-2xl p-4 overflow-hidden opacity-0"
               >
-                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 h-110 rounded-xl flex items-center justify-center">
-                  {/* <MapPin className="text-indigo-600" size={48} /> */}
-                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.927694499485!2d73.18776397460692!3d22.280728643605915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5a60a1edc93%3A0x201f8987a307459d!2sMonalisa%20Business%20Center!5e0!3m2!1sen!2sin!4v1761558821820!5m2!1sen!2sin" width="600" height="440" style={{border:0}} allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
+                <div className="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl">
+                  <div className="relative w-full" style={{paddingBottom: '62.5%'}}>
+                    <iframe
+                      title="Insansa Location"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.927694499485!2d73.18776397460692!3d22.280728643605915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5a60a1edc93%3A0x201f8987a307459d!2sMonalisa%20Business%20Center!5e0!3m2!1sen!2sin!4v1761558821820!5m2!1sen!2sin"
+                      className="absolute inset-0 w-full h-full rounded-xl"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

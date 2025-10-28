@@ -3,14 +3,21 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import insansaLogo from "../assets/insansa_logo.png"
 gsap.registerPlugin(ScrollTrigger)
-import { Link } from 'react-router-dom'
+// import { Link } from 'react-router-dom'
 
 
 // 'Project', 'About', 'Team', 'Contact'
 function Navbar() {
-  const navItems = [{ name:'Project', href:"/#project"},{name:"About", href:"/about"},{name:"Team", href:"/team"}, {name:"Contact", href:"/contact"}];
+  const navItems = [
+    { name:'Project', href:"/#project"},
+    { name:"About", href:"/about"},
+    { name:"Team", href:"/team"},
+    { name:"Contact", href:"/contact"},
+  ];
   const [showTop, setShowTop] = useState(true);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState("");
+  const [dropdownButton, setDropdownButton] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false); // Default to false (closed)
   const navRef = useRef(null)
   const linksRef = useRef([])
 
@@ -20,18 +27,8 @@ function Navbar() {
     if (el && !linksRef.current.includes(el)) linksRef.current.push(el)
   }
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
-
-  const handleNavClick = (targetId) => {
-    const el = document.getElementById(targetId)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    setIsMenuOpen(false) // Close mobile menu after navigation
-  }
-
+ 
+  
   useEffect(() => {
     const ctx = gsap.context(() => {
       // Intro Animation
@@ -125,37 +122,34 @@ function Navbar() {
     };
   }, []);
 
-  // Effect to handle mobile menu scroll behavior and body scroll lock
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+  const handleDropdownClick = (path) => {
+    // Use window navigation to avoid router dependency issues
+    window.location.assign(path);
+    setMobileMenuOpen(false);
+  };
 
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen]);
+  const handleDropDownButtonClick = (id) => {
+    // Toggle the dropdown
+    setDropdownButton(prev => (prev === id ? "" : id));
+  };
 
-  // Close mobile menu on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isMenuOpen) {
-        setIsMenuOpen(false);
-      }
-    };
+  const handleMenuDropDownClick = (menu) => {
+    setDropdownOpen(prev => (prev === menu ? "" : menu));
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isMenuOpen]);
+  }
+
+ 
+
+
 
   return (
+    <>
+    
 <header
   ref={navRef}
-  className={`navbar fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
-    backdrop-blur-md bg-black/70 border-gray-400 flex items-center justify-center 
-    ${showTop ? 'w-[95%] md:w-[70%] rounded-xl' : 'w-[80%] md:w-[50%] rounded-xl opacity-80'}
+  className={`navbar hidden md:flex fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
+    backdrop-blur-md bg-black/70 border-gray-400  items-center justify-center rounded-xl 
+    ${showTop ? 'w-[95%] md:w-[70%]' : 'w-[80%] md:w-[50%] opacity-80'}
   `}
 >
   <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
@@ -169,121 +163,183 @@ function Navbar() {
       <a href="/">Insansa</a>
     </div>
 
+        
+
+
     {/* Desktop Navigation */}
- <nav className="hidden md:flex gap-8 items-center">
-  {navItems.map((item) => {
-    const idMap = {
-      Project: 'project',
-      About: 'about',
-      Services: 'services',
-      Team: 'team',
-      Contact: 'contact',
-    }
-    const targetId = idMap[item.name]
+  <nav className="hidden md:flex gap-8 items-center">
+    {navItems.map((item) => {
+      const idMap = {
+        Project: 'project',
+        About: 'about',
+        Services: 'services',
+        Team: 'team',
+        Contact: 'contact',
+      }
+      const targetId = idMap[item.name]
 
-    if (item.href) {
-      // Render as link
-      return (
-        <a
-          key={item.name}
-          href={item.href}
-          className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
-          ref={addToLinks}
-        >
-          {item.name}
-        </a>
-      )
-    } else {
-      // Render as scroll button
-      return (
-        <button
-          key={item.name}
-          onClick={() => handleNavClick(targetId)}
-          className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
-          ref={addToLinks}
-        >
-          {item.name}
-        </button>
-      )
-    }
-  })}
-</nav>
+      if (item.href) {
+        // Render as link
+        return (
+          <a
+            key={item.name}
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
+            ref={addToLinks}
+          >
+            {item.name}
+          </a>
+        )
+      } else {
+        // Render as scroll button
+        return (
+          <button
+            key={item.name}
+            onClick={() => handleNavClick(targetId)}
+            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
+            ref={addToLinks}
+          >
+            {item.name}
+          </button>
+        )
+      }
+    })}
+  </nav>
 
-
-    {/* Mobile Menu Button */}
-    <button
-      onClick={toggleMenu}
-      className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
-      aria-label="Toggle menu"
-    >
-      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
-      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
-    </button>
   </div>
 
-  {/* Mobile Menu Overlay */}
-  <div className={`fixed inset-0 z-40 md:hidden transition-all duration-300  ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-    {/* Backdrop */}
-    {/* <div 
-      className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-      onClick={() => setIsMenuOpen(false)}
-    ></div> */}
-    
-    {/* Menu Panel */}
-    <div className={`absolute top-0 right-0 h-full w-full  sm:w-96 bg-black/90 backdrop-blur-md transform transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-      <div className="flex flex-col h-full">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-700">
-          <div className="font-bold text-xl text-white"><a href="/#">Insansa</a></div>
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="text-white hover:text-gray-300 transition-colors"
-            aria-label="Close menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        
-        {/* Navigation Items */}
-        <nav className="flex-1 px-6 py-8 bg-black/90">
-          <ul className="space-y-6">
-            {navItems.map((item) => {
-              const idMap = {
-                Project: 'project',
-                About: 'about',
-                Services: 'services',
-                Team: 'team',
-                Contact: 'contact',
-              }
-              const targetId = idMap[item]
+  
+</header>
 
-              return (
-                <li key={item.name}>
-                  <button
-                    onClick={() => handleNavClick(targetId)}
-                    className="text-white hover:text-blue-400 font-medium text-lg transition-colors duration-300 w-full text-left py-2 border-b border-gray-700 hover:border-blue-400"
-                  >
-                    {item.name}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-        
-        {/* Footer */}
-        <div className="p-6 border-t border-gray-700">
-          <p className="text-gray-400 text-sm text-center">
-            © 2024 Insansa. All rights reserved.
-          </p>
-        </div>
-      </div>
+
+{/* Mobile navbar starts */}
+<div className='flex md:hidden w-full justify-between items-center px-4 py-4  backdrop-blur-md fixed top-0 left-0 right-0 z-50'>
+  <div className="font-bold text-xl text-black">
+    <a href="/">Insansa</a>
+  </div>
+ 
+  {/* Mobile menu icon */}
+  <div className="flex items-center">
+    <div
+      className="flex flex-col space-y-1.5 cursor-pointer"
+      onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+      aria-label="Toggle mobile menu"
+    >
+      <div className={`bg-black h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+      <div className={`bg-black h-0.5 w-8 rounded-full transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></div>
+      <div className={`bg-black h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
     </div>
   </div>
-</header>
+</div>
+
+{/* mobile menu will be here */}
+  <div className={`fixed top-15 left-0 w-full h-[calc(100vh-4rem)] text-black z-40 md:hidden transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        {/* Backdrop + panel container */}
+        <div className="w-full h-full backdrop-blur-sm bg-white/40">
+         {/* Mobile Navigation Menu */}
+       
+
+         <div className={`space-y-2 mx-8 overflow-hidden duration-500 ${mobileMenuOpen ? 'max-h-[85vh] pt-4' : 'max-h-0 pt-0'}`}>
+
+          <div className='flex  justify-between items-center  ' onClick={(event) => handleDropDownButtonClick('products')} >
+                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Products
+
+            </button>
+            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+            </svg>
+
+          </div>
+          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "products" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+            <h2 className='text-xl font-bold' >Our Products</h2>
+            <div className='felx flex-col space-y-10'>
+              <div className='space-y-2' onClick={() => handleDropdownClick('/product/b2b')} >
+                <p className='text-md font-semibold'>B2B</p>
+                <p className='text-md'>Accepts Payments  from 173+ countries with no local entities</p>
+              </div>
+              <div className='space-y-2' onClick={() => handleDropdownClick('/product/b2c')}>
+                <p className='text-md font-semibold' >B2C</p>
+                <p className='text-md'>Accepts Payments  from 173+ countries with no local entities</p>
+              </div>
+              <div className='space-y-2' onClick={() => handleDropdownClick('/product/b2')}>
+                <p className='text-md font-semibold'>B2</p>
+                <p className='text-md'>Accepts Payments  from 173+ countries with no local entities</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div className='flex justify-between items-center ' onClick={() => handleDropdownClick('/product/escrow')} >
+            <button id="dropDownbutton2" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Escrow
+
+            </button>
+            {/* <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg> */}
+          </div>
+
+          <div className='flex justify-between items-center ' onClick={(event) => handleDropDownButtonClick('Solutions')} >
+            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center " type="button">Solutions
+
+            </button>
+            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'Solutions' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+            </svg>
+          </div>
+          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "Solutions" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+            <h2 className='text-xl font-bold' >Our Solutions</h2>
+            <div className='felx flex-col space-y-10'>
+              <div className='space-y-2' >
+                <p className='text-md font-semibold'>use our api</p>
+                <p className='text-md'>suitable for b2b and b2c</p>
+              </div>
+              {/* <div className='space-y-2'>
+                  <p className='text-md font-semibold'>payment Gateway</p>
+                  <p className='text-md'>Accepts Payments  from 173+ countries with no local entities</p>
+                </div>
+                <div className='space-y-2'>
+                  <p className='text-md font-semibold'>payment Gateway</p>
+                  <p className='text-md'>Accepts Payments  from 173+ countries with no local entities</p>
+                </div> */}
+            </div>
+          </div>
+          <div className='flex    justify-between items-center ' onClick={(event) => handleDropDownButtonClick('Developrs')} >
+            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center " type="button">Developrs
+
+            </button>
+            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'Developrs' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+            </svg>
+          </div>
+          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "Developrs" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+            <h2 className='text-xl font-bold' >Our Dev API</h2>
+            <div className='felx flex-col space-y-10'>
+              <div className='space-y-2' >
+                <p className='text-md font-semibold'>use our api</p>
+                <p className='text-md'>suitable for Ecommerce and b2c</p>
+              </div>
+
+            </div>
+          </div>
+
+
+          <div className='flex    justify-between items-center '>
+            <button id="dropdownDividerButton" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Login
+
+            </button>
+
+          </div>
+
+         <div className='h-12'></div>
+         <div className='flex justify-center'>
+           <p className='text-md font-normal'>© 2025 Insansa, All right reserved</p>
+         </div>
+       </div>
+       </div>
+  </div>
+</>
 
   )
 }
