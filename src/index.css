@@ -79,6 +79,8 @@ body {
 }
  
 .button {
+  position: relative; /* needed for pseudo element */
+  z-index: 1;
   line-height: 1;
   text-decoration: none;
   display: inline-flex;
@@ -98,6 +100,36 @@ body {
   transition: background-color 0.3s;
 }
 
+.button::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000000; /* red fill, change if needed */
+  transform: translateX(100%); /* start hidden to the left */
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1);
+  animation-duration: 300ms;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* When hovering, reveal from left -> center */
+.button:hover::before{
+  transform: translateX(0);
+}
+
+/* When class 'to-right' is applied (cursor moved to right half),
+   push the colored bar to the right (it appears to travel across) */
+.button.to-right::before{
+  transform: translateX(200%);
+}
+
+/* move out to the right when class is present */
+.button.to-right::before{
+  transform: translateX(200%);
+  transform-origin: right center;
+}
+
+
 .button__icon-wrapper {
   flex-shrink: 0;
   width: 25px;
@@ -110,10 +142,10 @@ body {
   place-items: center;
   overflow: hidden;
 }
-
-.button:hover {
+ 
+/* .button:hover {
   background-color: #000;
-}
+}  */
 
 .button:hover .button__icon-wrapper {
   color: #000;

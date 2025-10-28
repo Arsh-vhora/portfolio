@@ -13,8 +13,9 @@ export default function Animation() {
         x: "-100%",
         scrollTrigger: {
           trigger: boxRef.current,
+          // markers:1,
           scroller: "body",
-          start: "top 50%",
+          start: "top 80%",
           end: "bottom 50%",
           scrub: 1.5,
         },
@@ -68,7 +69,7 @@ export default function Animation() {
               {
                 title: "Brand Identity",
                 category: "Design System",
-                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80"
+                video:"https://nysqpplgplawtciouzwz.supabase.co/storage/v1/object/public/landing-page/profile_demo/profile_demo_website.webm"
               },
               {
                 title: "Mobile Experience",
@@ -78,18 +79,33 @@ export default function Animation() {
               {
                 title: "Analytics Dashboard",
                 category: "Data Visualization",
-                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
-              }
+                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80"
+              },
+              {
+                title: "Analytics Dashboard",
+                category: "Data Visualization",
+                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80"
+              },
+              {
+                title: "Analytics Dashboard",
+                category: "Data Visualization",
+                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80"
+              },
+              
             ].map((project, index) => (
               <div
                 key={index}
                 className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                {project.image? (
+              <img src={project.image} alt={project.title} className="w-full h-64 md:h-80 object-cover" />): project.video?
+             ( <video className="w-full h-64 md:h-80 object-cover"
+                src={project.video} // 🔁 your video link here
+                autoPlay
+                loop
+                muted
+                playsInline
+            />):null}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6">
                   <p className="text-blue-300 text-sm font-medium mb-1">
                     {project.category}

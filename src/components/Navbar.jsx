@@ -6,9 +6,9 @@ gsap.registerPlugin(ScrollTrigger)
 import { Link } from 'react-router-dom'
 
 
-'Project', 'About', 'Team', 'Contact'
+// 'Project', 'About', 'Team', 'Contact'
 function Navbar() {
-  const navItems = [{ name:'Project', href:"#project"},{name:"About", href:"/about"},{name:"Team", href:"/team"}, {name:"Contact", href:"/contact"}];
+  const navItems = [{ name:'Project', href:"/#project"},{name:"About", href:"/about"},{name:"Team", href:"/team"}, {name:"Contact", href:"/contact"}];
   const [showTop, setShowTop] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navRef = useRef(null)

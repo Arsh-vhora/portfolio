@@ -7,7 +7,6 @@ export default function TextAnimations() {
   const mainRef = useRef();
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       const h1Text = titleRef.current;
