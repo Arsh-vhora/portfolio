@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import insansaLogo from "../assets/insansa_logo.png"
+import { useNavigate } from 'react-router'
 gsap.registerPlugin(ScrollTrigger)
 // import { Link } from 'react-router-dom'
 
@@ -140,6 +141,7 @@ function Navbar() {
 
  
 
+  const navigate = useNavigate();
 
 
   return (
@@ -241,18 +243,48 @@ function Navbar() {
          {/* Mobile Navigation Menu */}
        
 
-         <div className={`space-y-2 mx-8 overflow-hidden duration-500 ${mobileMenuOpen ? 'max-h-[85vh] pt-4' : 'max-h-0 pt-0'}`}>
+         <div className={`space-y-2  overflow-hidden duration-500 ${mobileMenuOpen ? 'max-h-[85vh] pt-4' : 'max-h-0 pt-0'}`}>
 
-          <div className='flex  justify-between items-center  ' onClick={(event) => handleDropDownButtonClick('products')} >
+          
+          {/* About */}
+          <div className='flex px-4 hover:bg-gray-300/20 justify-between items-center   hover:cursor-pointer' 
+          onClick={()=>{navigate('/about');
+          setMobileMenuOpen(isOpen=>!isOpen);
+          handleDropDownButtonClick('');
+          }} >
+                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer " type="button">About
+
+            </button>
+            {/* <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'about' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+            </svg> */}
+
+          </div>
+          {/* Teams */}
+          <div className='flex  px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer' 
+          onClick={()=>{navigate('/team');
+          setMobileMenuOpen(isOpen=>!isOpen);
+          handleDropDownButtonClick('');
+          }} >
+                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer  " type="button">Teams
+
+            </button>
+            {/* <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'about' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+            </svg> */}
+
+          </div>
+         
+          <div className='flex  px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer ' onClick={(event) => handleDropDownButtonClick('products')} >
                 <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Products
 
             </button>
-            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
             </svg>
 
           </div>
-          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "products" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+          <div className={`z-10 px-4 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity, transofrm] duration-800  ${dropdownButton == "products" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <h2 className='text-xl font-bold' >Our Products</h2>
             <div className='felx flex-col space-y-10'>
               <div className='space-y-2' onClick={() => handleDropdownClick('/product/b2b')} >
@@ -271,24 +303,8 @@ function Navbar() {
 
           </div>
 
-          <div className='flex justify-between items-center ' onClick={() => handleDropdownClick('/product/escrow')} >
-            <button id="dropDownbutton2" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Escrow
-
-            </button>
-            {/* <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                </svg> */}
-          </div>
-
-          <div className='flex justify-between items-center ' onClick={(event) => handleDropDownButtonClick('Solutions')} >
-            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center " type="button">Solutions
-
-            </button>
-            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'Solutions' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
-            </svg>
-          </div>
-          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "Solutions" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+         
+          <div className={`z-10 px-4 hover:bg-gray-300/20 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity,transform] duration-800 ${dropdownButton == "Solutions" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <h2 className='text-xl font-bold' >Our Solutions</h2>
             <div className='felx flex-col space-y-10'>
               <div className='space-y-2' >
@@ -305,15 +321,15 @@ function Navbar() {
                 </div> */}
             </div>
           </div>
-          <div className='flex    justify-between items-center ' onClick={(event) => handleDropDownButtonClick('Developrs')} >
-            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center " type="button">Developrs
+          <div className='flex px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer p-2' onClick={(event) => handleDropDownButtonClick('Developrs')} >
+            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md text-center inline-flex items-center " type="button">Developrs
 
             </button>
-            <svg className={`w-2.5 h-2.5 ms-3 transform ${dropdownButton === 'Developrs' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-500 ${dropdownButton === 'Developrs' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
             </svg>
           </div>
-          <div className={`z-10 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity] duration-500 ${dropdownButton == "Developrs" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+          <div className={`z-10 px-4 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity, transform] duration-800 ${dropdownButton == "Developrs" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <h2 className='text-xl font-bold' >Our Dev API</h2>
             <div className='felx flex-col space-y-10'>
               <div className='space-y-2' >
@@ -324,17 +340,21 @@ function Navbar() {
             </div>
           </div>
 
-
-          {/* <div className='flex    justify-between items-center '>
-            <button id="dropdownDividerButton" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Login
+          {/* Contact */}
+          <div className='flex px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer' 
+          onClick={()=>{navigate('/contact');
+          setMobileMenuOpen(isOpen=>!isOpen);
+          handleDropDownButtonClick('');
+          }} >
+                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer" type="button">Contact
 
             </button>
+         
 
-          </div> */}
+          </div>
 
-         <div className='h-[calc(42vh-4rem)]'></div>
-         <div className='flex justify-center'>
-           <p className='text-md font-normal'>© 2025 Insansa, All right reserved</p>
+            <div className="absolute left-1/2 bottom-12 transform -translate-x-1/2 w-full flex justify-center">
+          <p className="text-md font-normal">© 2025 Insansa, All right reserved</p>
          </div>
        </div>
        </div>
