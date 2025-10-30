@@ -150,14 +150,14 @@ function Navbar() {
 <header
   ref={navRef}
   className={`navbar hidden md:flex fixed top-3 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 
-    backdrop-blur-md bg-black/70 border-gray-400  items-center justify-center rounded-xl 
+    backdrop-blur-md bg-white shadow-accertinity  border-gray-400  items-center justify-center rounded-xl 
     ${showTop ? 'w-[95%] md:w-[70%]' : 'w-[80%] md:w-[50%] opacity-80'}
   `}
 >
   <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between w-full transition-all duration-500">
     {/* Logo */}
     <div
-      className={`font-bold text-white transition-all duration-500 
+      className={`font-bold text-neutral-700 transition-all duration-500 
         ${showTop ? 'text-xl md:text-2xl' : 'text-lg md:text-lg'}
         `}
     >
@@ -188,7 +188,7 @@ function Navbar() {
             href={item.href}
             target={item.href.startsWith('http') ? '_blank' : undefined}
             rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
+            className={`text-neutral-500 hover:text-neutral-500/60 font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
             ref={addToLinks}
           >
             {item.name}
@@ -200,7 +200,7 @@ function Navbar() {
           <button
             key={item.name}
             onClick={() => handleNavClick(targetId)}
-            className={`text-gray-100 hover:text-white font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
+            className={`text-neutral-500 hover:text-neutral-500/60 font-medium text-sm transition-colors duration-300 ${!showTop ? 'opacity-90 text-sm' : ''}`}
             ref={addToLinks}
           >
             {item.name}
@@ -217,8 +217,8 @@ function Navbar() {
 
 
 {/* Mobile navbar starts */}
-<div className='flex md:hidden w-full justify-between items-center px-4 py-4  backdrop-blur-md fixed top-0 left-0 right-0 z-50'>
-  <div className="font-bold text-xl text-black">
+<div className='flex md:hidden w-full  bg-white shadow-accertinity  justify-between items-center px-4 py-4  backdrop-blur-md fixed top-0 left-0 right-0 z-50'>
+  <div className="font-bold text-xl text-neutral-800">
     <a href="/">Insansa</a>
   </div>
  
@@ -229,21 +229,22 @@ function Navbar() {
       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
       aria-label="Toggle mobile menu"
     >
-      <div className={`bg-black h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
-      <div className={`bg-black h-0.5 w-8 rounded-full transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></div>
-      <div className={`bg-black h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
+      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></div>
+      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
     </div>
   </div>
 </div>
 
 {/* mobile menu will be here */}
-  <div className={`fixed top-15 left-0 w-full h-[calc(100vh-4rem)] text-black z-40 md:hidden transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+{/* have to fix the height issue : h-[calc(80vh-10vh )]  */}
+  <div className={`fixed top-15 left-0 w-full text-neutral-500 z-40 md:hidden transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
         {/* Backdrop + panel container */}
-        <div className="w-full h-full backdrop-blur-sm bg-white/40">
+        <div  className="w-auto backdrop-blur-sm h-auto bg-white shadow-accertinity m-4 ">
          {/* Mobile Navigation Menu */}
        
 
-         <div className={`space-y-2  overflow-hidden duration-500 ${mobileMenuOpen ? 'max-h-[85vh] pt-4' : 'max-h-0 pt-0'}`}>
+         <div className={`space-y-2   overflow-hidden duration-500 ${mobileMenuOpen ? 'max-h-[85vh] pt-4' : 'max-h-0 pt-0'}`}>
 
           
           {/* About */}
@@ -252,7 +253,7 @@ function Navbar() {
           setMobileMenuOpen(isOpen=>!isOpen);
           handleDropDownButtonClick('');
           }} >
-                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer " type="button">About
+                <button data-dropdown-toggle="dropdownDivider" className="text-neutral-500 font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer " type="button">About
 
             </button>
             {/* <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'about' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
@@ -266,7 +267,7 @@ function Navbar() {
           setMobileMenuOpen(isOpen=>!isOpen);
           handleDropDownButtonClick('');
           }} >
-                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer  " type="button">Teams
+                <button data-dropdown-toggle="dropdownDivider" className="text-neutral-500 font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer  " type="button">Teams
 
             </button>
             {/* <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'about' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
@@ -276,7 +277,7 @@ function Navbar() {
           </div>
          
           <div className='flex  px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer ' onClick={(event) => handleDropDownButtonClick('products')} >
-                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Products
+                <button data-dropdown-toggle="dropdownDivider" className="text-neutral-500 font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center  " type="button">Products
 
             </button>
             <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
@@ -321,15 +322,15 @@ function Navbar() {
                 </div> */}
             </div>
           </div>
-          <div className='flex px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer p-2' onClick={(event) => handleDropDownButtonClick('Developrs')} >
-            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-black    font-semibold rounded-lg text-md text-center inline-flex items-center " type="button">Developrs
+          <div className='flex px-4 hover:bg-gray-300/20 justify-between items-center hover:cursor-pointer p-2' onClick={(event) => handleDropDownButtonClick('Developers')} >
+            <button id="dropDownbutton3" data-dropdown-toggle="dropdownDivider" className="text-neutral-500    font-semibold rounded-lg text-md text-center inline-flex items-center " type="button">Developers
 
             </button>
-            <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-500 ${dropdownButton === 'Developrs' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-500 ${dropdownButton === 'Developers' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
             </svg>
           </div>
-          <div className={`z-10 px-4 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity, transform] duration-800 ${dropdownButton == "Developrs" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+          <div className={`z-10 px-4 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity, transform] duration-800 ${dropdownButton == "Developers" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <h2 className='text-xl font-bold' >Our Dev API</h2>
             <div className='felx flex-col space-y-10'>
               <div className='space-y-2' >
@@ -346,14 +347,15 @@ function Navbar() {
           setMobileMenuOpen(isOpen=>!isOpen);
           handleDropDownButtonClick('');
           }} >
-                <button data-dropdown-toggle="dropdownDivider" className="text-black font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer" type="button">Contact
+                <button data-dropdown-toggle="dropdownDivider" className="text-neutral-500 font-semibold rounded-lg text-md  py-2.5 text-center inline-flex items-center hover:cursor-pointer" type="button">Contact
 
             </button>
          
 
           </div>
 
-            <div className="absolute left-1/2 bottom-12 transform -translate-x-1/2 w-full flex justify-center">
+            {/* positition is mismatching */}
+            <div className="w-full flex justify-center items-end bottom-4 left-0 ">
           <p className="text-md font-normal">© 2025 Insansa, All right reserved</p>
          </div>
        </div>

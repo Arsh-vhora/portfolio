@@ -149,7 +149,7 @@ const location = {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
+                    className="w-full shadow-accertinity inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="John Doe"
                   />
                 </div>
@@ -164,7 +164,7 @@ const location = {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full border shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none
+                    className="w-full border shadow-accertinity inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none
                       invalid:ring-red-500 invalid:shadow-none
                       
                     "
@@ -182,7 +182,7 @@ const location = {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
+                    className="w-full shadow-accertinity inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="How can we help?"
                   />
                 </div>
@@ -197,7 +197,7 @@ const location = {
                     value={formData.message}
                     onChange={handleChange}
                     rows="5"
-                    className="w-full shadow-input inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
+                    className="w-full shadow-accertinity inline px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 focus:border-gray-300 focus:bg-gray-100 border-transparent transition-all  duration-200 outline-none"
                     placeholder="Tell us about your project..."
                   ></textarea>
                 </div>

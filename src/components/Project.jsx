@@ -120,11 +120,11 @@ useEffect(() => {
   }, [activeIndex]);
 
   return (
-    <section id="project" className="min-h-[600px] flex justify-center items-center bg-gray-200 mt-8 px-4 " >
-  <div className="w-full md:w-[85%] h-auto md:h-[80%] bg-white rounded-2xl shadow-lg p-6 md:p-10 ">
+    <section id="project" className="min-h-[600px] flex justify-center items-center bg-white mt-8 px-4 " >
+  <div className="w-full md:w-[85%] h-auto md:h-[80%]  rounded-2xl shadow-lg p-6 md:p-10 ">
     
     {/* Top navigation */}
-    <div className="flex flex-wrap md:flex-nowrap justify-center gap-4 md:gap-10 border-b pb-3 md:pb-4 relative">
+    <div className="flex flex-wrap  md:flex-nowrap justify-center gap-4 md:gap-10 border-b pb-3 md:pb-4 relative">
       {tabs.map((tab, index) => (
         <button
           key={index}
@@ -137,8 +137,11 @@ useEffect(() => {
         >
           {tab.title}
           {activeIndex === index && (
-            <div className="absolute left-0 bottom-0 w-full h-[2px] md:h-[3px] bg-black rounded-full animate-progress"></div>
+            <div>
+            <div className="absolute z-1 left-0 bottom-0 w-full transition-[width] h-[2px] md:h-[2px] bg-slate-600 rounded-full animate-progress"></div>
+            </div>
           )}
+          <div className="absolute z-0 left-0 bottom-0 w-full h-[2px] md:h-[2px] bg-neutral-300 rounded-full "></div>
         </button>
       ))}
     </div>
