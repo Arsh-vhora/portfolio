@@ -229,9 +229,9 @@ function Navbar() {
       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
       aria-label="Toggle mobile menu"
     >
-      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
-      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></div>
-      <div className={`bg-neutral-800 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
+      <div className={`bg-neutral-400 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+      <div className={`bg-neutral-400 h-0.5 w-8 rounded-full transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></div>
+      <div className={`bg-neutral-400 h-0.5 w-8 rounded-full transition-all duration-500 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
     </div>
   </div>
 </div>
