@@ -88,7 +88,7 @@ function Footer() {
   return (
     <footer id="contact"
       ref={footerRef}
-      className="bg-[#001F3F] text-white py-12"
+      className="bg-[#001F3F] text-white py-6"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -136,10 +136,7 @@ function Footer() {
               {['Web Development', 'Mobile Apps', 'UI/UX Design', 'Consulting', 'Support'].map((item) => (
                 <li key={item}>
                   <button
-                    onClick={() => {
-                      const el = document.getElementById('services')
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                    }}
+                    onClick={() => {}}
                     className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
                     ref={addToLinks}
                   >
@@ -181,7 +178,7 @@ function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+        <div className="border-t border-gray-700 mt-4 pt-4 text-center text-gray-400 text-sm">
           <p>© {new Date().getFullYear()} Insansa. All rights reserved.</p>
         </div>
       </div>
