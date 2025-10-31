@@ -8,6 +8,7 @@ import Carrer from "./pages/Carrer";
 import Contact from "./pages/Contact";
 import Team from "./pages/Team";
 import About from "./pages/About"
+import ProjectDetails from "./pages/ProjectDetails";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/about" element={<About />}></Route>
           <Route path="/project" element={<Project />}></Route>
+          <Route path="/project/:id" element={<ProjectDetails />}></Route>
           <Route path="/services" element={<Service />}></Route>
           <Route path="/carrer" element={<Carrer />}></Route>
           <Route path="/contact" element={<Contact />}></Route>

@@ -25,15 +25,13 @@ body {
 	stroke-miterlimit:10;
 }
 @keyframes progress {
-  0% { 
-    width: 0;
-    transform: scaleX(1);
-    transform-origin: right;
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
   }
-  100% { 
-    width: 100%;
-    transform: scaleX(0.98);
-    
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 }
 
@@ -206,4 +204,10 @@ body {
   transform: translate(0);
 }
 
-
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
+}

@@ -4,6 +4,8 @@ import { gsap } from "gsap";
 export default function Project() {
   const [activeIndex, setActiveIndex] = useState(0);
   const contentRef = useRef(null); // Ref for the content container
+  const tabsContainerRef = useRef(null);
+  const tabRefs = useRef([]);
 
   const tabs = [
     {
@@ -119,32 +121,44 @@ useEffect(() => {
     }
   }, [activeIndex]);
 
+  // Auto-scroll active tab into view on small screens
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      const target = tabRefs.current[activeIndex];
+      if (target && tabsContainerRef.current) {
+        target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  }, [activeIndex]);
+
   return (
     <section id="project" className="min-h-[600px] flex justify-center items-center bg-white mt-8 px-4 " >
-  <div className="w-full md:w-[85%] h-auto md:h-[80%]  rounded-2xl shadow-lg p-6 md:p-10 ">
+  <div className="w-full md:w-[85%]  h-auto md:h-[80%]  rounded-2xl shadow-lg p-6 md:p-10 border-t ">
     
     {/* Top navigation */}
-    <div className="flex flex-wrap  md:flex-nowrap justify-center gap-4 md:gap-10 border-b pb-3 md:pb-4 relative">
+    <div ref={tabsContainerRef} className="relative flex flex-nowrap overflow-x-auto scrollbar-hide whitespace-nowrap px-4 md:px-12 justify-start md:justify-around gap-4 md:gap-6 pb-4 md:pb-4">
       {tabs.map((tab, index) => (
-        <button
+        <div
           key={index}
           onClick={() => handleTabClick(index)}
-          className={`relative pb-2 text-sm md:text-lg font-medium transition-all duration-300 hover:cursor-pointer ${
+          ref={(el) => (tabRefs.current[index] = el)}
+          className={`relative flex-none whitespace-nowrap md:whitespace-normal pb-2 text-sm md:text-lg font-medium transition-all duration-500 hover:cursor-pointer ${
             activeIndex === index
-              ? "text-black"
-              : "text-gray-400 hover:text-gray-600"
+              ? "text-black md:basis-[25%]"
+              : "text-gray-400 hover:text-gray-600 md:basis-[20%] "
           }`}
-        >
-          {tab.title}
+          >
+            {tab.title}
+          {/* Base track under the active underline */}
+          <div className="hidden md:block absolute z-0 left-0 top-8 w-full h-[2px] rounded-full bg-neutral-300"></div>
           {activeIndex === index && (
-            <div>
-            <div className="absolute z-1 left-0 bottom-0 w-full transition-[width] h-[2px] md:h-[2px] bg-slate-600 rounded-full animate-progress"></div>
-            </div>
+            <div className={`hidden md:block absolute z-10   top-8 w-[85%] h-[2px] rounded-full transition-all animate-progress duration-300 ease-out ${activeIndex===index?'bg-slate-600':'bg-neutral-300'}`}></div>
           )}
-          <div className="absolute z-0 left-0 bottom-0 w-full h-[2px] md:h-[2px] bg-neutral-300 rounded-full "></div>
-        </button>
+        </div>
       ))}
+      {/* Single centered underline on mobile */}
     </div>
+      <div className="flex md:hidden mx-auto h-[2px] w-10 bg-neutral-600"></div>
 
     {/* Content area */}
     <div
@@ -166,7 +180,9 @@ useEffect(() => {
         <p className="mt-3 md:mt-4 text-sm md:text-base text-gray-600 leading-relaxed">
           {tabs[activeIndex].description}
         </p>
-        <button className="mt-5 md:mt-6 px-5 md:px-6 py-2.5 md:py-3 bg-black text-white font-semibold rounded-full shadow hover:bg-gray-700 transition-all">
+        <button
+          className="mt-5 md:mt-6 px-5 md:px-6 py-2.5 md:py-3 bg-black text-white font-semibold rounded-full shadow hover:bg-gray-700 transition-all"
+        >
           {tabs[activeIndex].buttonText}
         </button>
       </div>
