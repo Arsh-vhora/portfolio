@@ -78,8 +78,7 @@ function Navbar() {
         boxShadow: '0 2px 15px rgba(0,0,0,0.1)',
         backdropFilter: 'blur(10px)',
         scrollTrigger: {
-          trigger: document.body,
-          start: 'top -10',
+          start: 'top top',
           end: '+=1',
           toggleActions: 'play none none reverse',
         },
