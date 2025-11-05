@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BackgroundGradientAnimation } from "./BackgroundGradientAnimation";
 import { Link } from "react-router-dom";
+import { items } from "../constant/constant";
 
 export default function Animation() {
   const boxRef = useRef(null);
@@ -23,7 +24,7 @@ export default function Animation() {
           start: "top 80%",
           end: "bottom 50%",
           scrub: 1.5,
-          markers: false
+          markers: false,
         },
       });
     });
@@ -39,8 +40,7 @@ export default function Animation() {
   }, []);
 
   return (
-    <div  className="flex flex-col bg-white mb-12">
-    
+    <div className="flex flex-col bg-white mb-12">
       {/* Animated Headline */}
       <div
         ref={boxRef}
@@ -54,9 +54,8 @@ export default function Animation() {
         </h2>
       </div>
 
-   
       {/* Portfolio Showcase */}
-      <div  className="min-h-screen flex flex-col items-center justify-center px-6 ">
+      <div className="min-h-screen flex flex-col items-center justify-center px-6 ">
         <div className="max-w-6xl space-y-8 w-full ">
           <div className="text-center ">
             {/* <h3 className="text-4xl font-bold text-gray-900">Recent Projects</h3> */}
@@ -66,75 +65,6 @@ export default function Animation() {
           </div>
 
           {(() => {
-            const items = [
-              {
-                title: "E-Commerce Platform",
-                category: "Web Application",
-                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
-                description:
-                  "Modern storefront with cart, checkout, and admin dashboard. Built for speed and conversion.",
-                timeline: "Q1–Q2 2025",
-                role: "Design, Frontend, Integrations",
-                tech: ["React", "Tailwind", "Stripe", "GSAP"],
-                link: "#",
-              },
-              {
-                title: "Brand Identity",
-                category: "Design System",
-                video:
-                  "https://nysqpplgplawtciouzwz.supabase.co/storage/v1/object/public/landing-page/profile_demo/profile_demo_website.webm",
-                description:
-                  "Scalable tokens, typography, and components to keep your product consistent across platforms.",
-                timeline: "6 Weeks",
-                role: "Design System, Guidelines",
-                tech: ["Figma", "Tokens", "Docs"],
-                link: "#",
-              },
-              {
-                title: "Mobile Experience",
-                category: "App Development",
-                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200&q=80",
-                description:
-                  "Native-feel mobile app UX with offline support, push notifications, and analytics.",
-                timeline: "Ongoing",
-                role: "UI/UX, React Native",
-                tech: ["React Native", "Expo", "Redux"],
-                link: "#",
-              },
-              {
-                title: "Analytics Dashboard",
-                category: "Data Visualization",
-                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200&q=80",
-                description:
-                  "Real-time KPIs, drill-down charts, and sharable reports for data-driven teams.",
-                timeline: "8 Weeks",
-                role: "Frontend, Charts",
-                tech: ["React", "D3", "Tailwind"],
-                link: "#",
-              },
-              {
-                title: "Marketing Website",
-                category: "Web Design",
-                image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80",
-                description:
-                  "A/B tested landing pages optimized for lead generation and SEO.",
-                timeline: "4 Weeks",
-                role: "Design, Development",
-                tech: ["Next.js", "Tailwind", "Vercel"],
-                link: "#",
-              },
-              {
-                title: "Client Portal",
-                category: "SaaS Platform",
-                image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&q=80",
-                description:
-                  "Secure portal for client onboarding, support tickets, and document exchange.",
-                timeline: "12 Weeks",
-                role: "Full-stack",
-                tech: ["React", "Node", "Postgres"],
-                link: "#",
-              },
-            ];
             return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                 {items.map((project, index) => (
@@ -185,7 +115,6 @@ export default function Animation() {
           })()}
         </div>
       </div>
-
     </div>
   );
 }

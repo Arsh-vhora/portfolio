@@ -1,29 +1,29 @@
-import React, { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 function Footer() {
-  const footerRef = useRef(null)
-  const socialIconsRef = useRef([])
-  const linksRef = useRef([])
+  const footerRef = useRef(null);
+  const socialIconsRef = useRef([]);
+  const linksRef = useRef([]);
 
-  socialIconsRef.current = []
-  linksRef.current = []
+  socialIconsRef.current = [];
+  linksRef.current = [];
 
   const addToSocialIcons = (el) => {
     if (el && !socialIconsRef.current.includes(el)) {
-      socialIconsRef.current.push(el)
+      socialIconsRef.current.push(el);
     }
-  }
+  };
 
   const addToLinks = (el) => {
     if (el && !linksRef.current.includes(el)) {
-      linksRef.current.push(el)
+      linksRef.current.push(el);
     }
-  }
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -33,9 +33,9 @@ function Footer() {
           trigger: footerRef.current,
           start: "top bottom-=100",
           toggleActions: "play none none reverse",
-          markers: false
-        }
-      })
+          markers: false,
+        },
+      });
 
       // Animate footer background
       // tl.from(footerRef.current, {
@@ -50,44 +50,49 @@ function Footer() {
         y: 20,
         stagger: 0.1,
         duration: 0.6,
-        ease: "back.out(1.7)"
-      },)
+        ease: "back.out(1.7)",
+      });
 
       // Animate social icons with bounce
-      tl.from(socialIconsRef.current, {
-        // scale: 0,
-        rotation: -180,
-        opacity: 0,
-        // stagger: 0.1,
-        // duration: 0.8,
-        // ease: "elastic.out(1, 0.5)"
-      }, "-=0.8")
+      tl.from(
+        socialIconsRef.current,
+        {
+          // scale: 0,
+          rotation: -180,
+          opacity: 0,
+          // stagger: 0.1,
+          // duration: 0.8,
+          // ease: "elastic.out(1, 0.5)"
+        },
+        "-=0.8"
+      );
 
       // Add hover animations to social icons
-      socialIconsRef.current.forEach(icon => {
-        icon.addEventListener('mouseenter', () => {
+      socialIconsRef.current.forEach((icon) => {
+        icon.addEventListener("mouseenter", () => {
           gsap.to(icon, {
             scale: 1.2,
             duration: 0.3,
-            ease: "back.out(2)"
-          })
-        })
+            ease: "back.out(2)",
+          });
+        });
 
-        icon.addEventListener('mouseleave', () => {
+        icon.addEventListener("mouseleave", () => {
           gsap.to(icon, {
             scale: 1,
             duration: 0.3,
-            ease: "back.out(2)"
-          })
-        })
-      })
-    }, footerRef)
+            ease: "back.out(2)",
+          });
+        });
+      });
+    }, footerRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <footer id="contact"
+    <footer
+      id="contact"
       ref={footerRef}
       className="bg-[#001F3F] text-white py-6"
     >
@@ -99,7 +104,8 @@ function Footer() {
               Insansa
             </h2>
             <p className="text-gray-400 text-sm">
-              Creating innovative solutions for tomorrow's challenges. We specialize in delivering high-quality digital experiences.
+              Creating innovative solutions for tomorrow's challenges. We
+              specialize in delivering high-quality digital experiences.
             </p>
           </div>
 
@@ -108,17 +114,21 @@ function Footer() {
             <h3 className="text-lg font-semibold text-gray-200">Quick Links</h3>
             <ul className="space-y-2">
               {[
-                { label: 'Home', id: 'home' },
-                { label: 'About', id: 'about' },
-                { label: 'Services', id: 'services' },
-                { label: 'Projects', id: 'project' },
-                { label: 'Team', id: 'team' },
+                { label: "Home", id: "home" },
+                { label: "About", id: "about" },
+                { label: "Services", id: "services" },
+                { label: "Projects", id: "project" },
+                { label: "Team", id: "team" },
               ].map((item) => (
                 <li key={item.label}>
                   <button
                     onClick={() => {
-                      const el = document.getElementById(item.id)
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      const el = document.getElementById(item.id);
+                      if (el)
+                        el.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
                     }}
                     className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
                     ref={addToLinks}
@@ -134,7 +144,13 @@ function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-200">Services</h3>
             <ul className="space-y-2">
-              {['Web Development', 'Mobile Apps', 'UI/UX Design', 'Consulting', 'Support'].map((item) => (
+              {[
+                "Web Development",
+                "Mobile Apps",
+                "UI/UX Design",
+                "Consulting",
+                "Support",
+              ].map((item) => (
                 <li key={item}>
                   <button
                     onClick={() => {}}
@@ -159,11 +175,14 @@ function Footer() {
             {/* Social Media Icons */}
             <div className="flex space-x-4 justify-center  md:justify-start pt-2">
               {[
-                { icon: "ri-linkedin-fill", link: "#" },
+                {
+                  icon: "ri-linkedin-fill",
+                  link: "https://www.linkedin.com/company/insansa-techknowledge",
+                },
                 { icon: "ri-twitter-fill", link: "#" },
                 { icon: "ri-instagram-fill", link: "#" },
                 { icon: "ri-github-fill", link: "#" },
-                { icon: "ri-facebook-fill", link: "#" }
+                { icon: "ri-facebook-fill", link: "#" },
               ].map((social, index) => (
                 <a
                   key={index}
@@ -184,7 +203,7 @@ function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;
