@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
 } from "./ui/accordion.jsx";
 import Header from "../components/ui/header.jsx";
-import { faqs } from "./faqData.jsx";
+import { faqs } from "../constant/constant.js";
 
 export default function FaqSection() {
   return (

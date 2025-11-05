@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { gsap } from "gsap";
 import useInView from "../hook/useInView"
+import {tabs} from "../constant/constant.js"
 
 
 export default function Project() {
@@ -11,36 +12,7 @@ export default function Project() {
   const [tabsContainerRef, isInView] = useInView({threshold: 0.1 })
   
 
-  const tabs = [
-    {
-      title: "Analytics Dashboard",
-      image: "https://www.findhackers.co/analytics_dashboard.png",
-      description:
-        "Gain insights into your performance with real-time analytics and visual dashboards.",
-      buttonText: "Learn More",
-    },
-    {
-      title: "Project Management",
-      image: "https://www.findhackers.co/analytics_dashboard.png",
-      description:
-        "Streamline your workflow with intuitive tools for collaboration and task tracking.",
-      buttonText: "Explore",
-    },
-    {
-      title: "Team Collaboration",
-      image: "https://www.findhackers.co/analytics_dashboard.png",
-      description:
-        "Empower your team to communicate, share updates, and reach milestones together.",
-      buttonText: "Get Started",
-    },
-    {
-      title: "Client Reports",
-      image: "https://www.findhackers.co/analytics_dashboard.png",
-      description:
-        "Deliver comprehensive, data-driven reports to your clients in just a few clicks.",
-      buttonText: "View Reports",
-    },
-  ];
+ 
 
 
   const intervalRef = useRef(null);
