@@ -1,11 +1,15 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { gsap } from "gsap";
+import useInView from "../hook/useInView"
+
 
 export default function Project() {
   const [activeIndex, setActiveIndex] = useState(0);
   const contentRef = useRef(null); // Ref for the content container
-  const tabsContainerRef = useRef(null);
+  // const tabsContainerRef = useRef(null);
   const tabRefs = useRef([]);
+  const [tabsContainerRef, isInView] = useInView({threshold: 0.1 })
+  
 
   const tabs = [
     {
@@ -40,41 +44,6 @@ export default function Project() {
 
 
   const intervalRef = useRef(null);
-
-  const mainBox = useRef(null);
-  const box1 = useRef(null);
-  const box2 = useRef(null);
-
-useEffect(() => {
-  // Animate the main (yellow) box
-  gsap.to(box2.current, {
-    scrollTrigger: {
-      trigger: mainBox.current,
-      start: "top 80%",
-      end: "top 40%",
-      scrub: 1,  // direct connection to scroll
-      // markers: false,
-    },
-    x: 1100,
-    rotation: 360,
-    ease: "power2.out",
-  });
-
-  // Animate the follower (red) box
-  gsap.to(box1.current, {
-    scrollTrigger: {
-      trigger: mainBox.current,
-      start: "top 80%",
-      end: "top 40%",
-      scrub: 2, // lower scrub → follows a bit behind
-      // markers: false,
-    },
-    x: 1100,
-    rotation: 360,
-    ease: "power2.out",
-    delay: 0.2, // small delay makes it feel like it's following
-  });
-}, []);
 
   
   // Auto-rotate tabs
@@ -121,18 +90,23 @@ useEffect(() => {
     }
   }, [activeIndex]);
 
+
+ 
+
   // Auto-scroll active tab into view on small screens
   useEffect(() => {
+    if(!isInView) return;
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       const target = tabRefs.current[activeIndex];
       if (target && tabsContainerRef.current) {
-        target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        //if im viewing this container then only run this function otherwise no
+        target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); // (inline - x, block - y) they handle scrollable container alignment
       }
     }
   }, [activeIndex]);
 
   return (
-    <section id="project" className="min-h-[600px] flex justify-center items-center bg-white mt-8 px-4 " >
+    <section  className="min-h-[600px] flex justify-center items-center bg-white mt-8 px-4 " >
   <div className="w-full md:w-[85%]  h-auto md:h-[80%]  rounded-2xl shadow-lg p-6 md:p-10 border-t ">
     
     {/* Top navigation */}
@@ -162,6 +136,7 @@ useEffect(() => {
 
     {/* Content area */}
     <div
+    
       ref={contentRef}
       className="flex flex-col md:flex-row gap-8 md:gap-10 mt-8 md:mt-10 items-center"
     >
@@ -193,7 +168,12 @@ useEffect(() => {
     <div className="absolute h-10 w-10 bg-amber-200 rounded" ref={box2}  ></div>    
   </div> */}
   </div>
+  <div id="project">
+
+  </div>
 </section>
 
   );
 }
+
+

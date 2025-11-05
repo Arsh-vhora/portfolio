@@ -152,7 +152,7 @@ const WorkExperiance = () => {
               className="text-4xl md:text-5xl font-extrabold leading-snug text-black mb-6"
             >
               Transforming Ideas Into{' '}
-              <span className="after:content-[''] after:h-full after:rotate-5 after:mt-2 after:w-full inline-block relative z-10 after:absolute after:-z-10 text-black after:inset-0 after:bg-blue-400 after:-skew-10">
+              <span className="after:content-[''] md:w-[30%] md:pl-4 text-white after:h-full after:rotate-5 after:mt-2 after:w-full inline-block relative z-10 after:absolute after:-z-10 after:inset-0 after:bg-blue-400 after:-skew-10">
                 Digital 
               </span> Reality
             </h2>

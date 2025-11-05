@@ -32,7 +32,8 @@ function Footer() {
         scrollTrigger: {
           trigger: footerRef.current,
           start: "top bottom-=100",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse",
+          markers: false
         }
       })
 

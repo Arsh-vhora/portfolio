@@ -20,11 +20,10 @@ export default function Animation() {
         x: "-100%",
         scrollTrigger: {
           trigger: boxRef.current,
-          // markers:1,
-          scroller: "body",
           start: "top 80%",
           end: "bottom 50%",
           scrub: 1.5,
+          markers: false
         },
       });
     });
@@ -40,7 +39,7 @@ export default function Animation() {
   }, []);
 
   return (
-    <div className="flex flex-col bg-white mb-12">
+    <div  className="flex flex-col bg-white mb-12">
     
       {/* Animated Headline */}
       <div
@@ -57,7 +56,7 @@ export default function Animation() {
 
    
       {/* Portfolio Showcase */}
-      <div className="min-h-screen flex flex-col items-center justify-center px-6 ">
+      <div  className="min-h-screen flex flex-col items-center justify-center px-6 ">
         <div className="max-w-6xl space-y-8 w-full ">
           <div className="text-center ">
             {/* <h3 className="text-4xl font-bold text-gray-900">Recent Projects</h3> */}
