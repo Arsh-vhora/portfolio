@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 // 'Project', 'About', 'Team', 'Contact'
 function Navbar() {
   const navItems = [
-    { name:'Project', href:"/#project"},
+    { name:'Project', href:"/project"},
     { name:"About", href:"/about"},
     { name:"Team", href:"/team"},
     { name:"Contact", href:"/contact"},
@@ -281,7 +281,7 @@ function Navbar() {
 
             </button>
             <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-800  ${dropdownButton === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+              <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4" />
             </svg>
 
           </div>
@@ -327,7 +327,7 @@ function Navbar() {
 
             </button>
             <svg className={`w-2.5 h-2.5 ms-3 transition-transform duration-500 ${dropdownButton === 'Developers' ? 'rotate-180' : ''}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
+              <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4" />
             </svg>
           </div>
           <div className={`z-10 px-4 rounded-lg w-full space-y-4 overflow-hidden transition-[max-height,opacity, transform] duration-800 ${dropdownButton == "Developers" ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
