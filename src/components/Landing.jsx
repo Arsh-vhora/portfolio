@@ -5,7 +5,7 @@ import TrustedBy from "./TrustedBy"
 import WorkExperiance from './WorkExperiance'
 // import Team from '../components/Team'
 import Animation from './Animatins'
-import FaqSection from "../components/FaqSection"
+import FaqComponent from "../components/FaqComponent"
 import { BackgroundGradientAnimation } from './BackgroundGradientAnimation'
  
 export default function Landing() {
@@ -28,7 +28,7 @@ export default function Landing() {
    <TrustedBy/>
    <Project/>
    <Animation/>
-   <FaqSection/>
+   <FaqComponent/>
    <div className='my-12 px-2 md:px-0'>
     
   <BackgroundGradientAnimation />

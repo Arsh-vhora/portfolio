@@ -10,7 +10,7 @@ export const BackgroundGradientAnimation = () => {
     // Animate gradient position endlessly
     gsap.to(gradient, {
       backgroundPosition: "200% center",
-      duration: 10,
+      duration: 8,
       ease: "linear",
       repeat: -1,
       yoyo: true,
